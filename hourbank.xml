@@ -1,0 +1,63 @@
+<root>
+   <name>Hour Bank</name>
+   <key>hourbank</key>
+   <state>beta</state>
+   <logo>https://raw.githubusercontent.com/RafaelSoares-Dev/hourbank/main/hourbank.png</logo>
+   <description>
+      <short>
+         <en>Monthly hour allowance per contract, consumed automatically by the ticket tasks.</en>
+         <pt>Banco de horas mensal por contrato, consumido automaticamente pelas tarefas dos chamados.</pt>
+         <es>Bolsa de horas mensual por contrato, consumida automáticamente por las tareas de los tickets.</es>
+         <fr>Forfait d'heures mensuel par contrat, consommé automatiquement par les tâches des tickets.</fr>
+         <de>Monatliches Stundenkontingent pro Vertrag, automatisch verbraucht durch die Ticketaufgaben.</de>
+         <it>Banca ore mensile per contratto, consumata automaticamente dalle attività dei ticket.</it>
+      </short>
+      <long>
+         <en>Set the hour allowance of each month on a GLPI contract. The used time is the duration of the ticket tasks already recorded in GLPI: no extra input. Includes a ready GLPI dashboard (allowance, used hours, reserve, committed, free balance, 12 months, categories, levels, tasks), a detailed report with CSV export, an optional daily reserve for recurring tasks, a limit alert that opens a ticket, and profile rights to show the balance to client managers.</en>
+         <pt>Defina a franquia de horas de cada mês num contrato do GLPI. O tempo usado é a duração das tarefas dos chamados já registradas no GLPI: nada a mais para digitar. Inclui um painel pronto do GLPI (franquia, horas usadas, reserva, comprometido, saldo livre, 12 meses, categorias, níveis, tarefas), relatório detalhado com exportação CSV, reserva diária opcional para tarefas recorrentes, aviso de limite que abre chamado e direitos de perfil para mostrar o saldo aos gestores do cliente.</pt>
+         <es>Defina la bolsa de horas de cada mes en un contrato de GLPI. El tiempo usado es la duración de las tareas de los tickets ya registradas en GLPI: nada más que escribir. Incluye un panel de GLPI listo (bolsa, horas usadas, reserva, comprometido, saldo libre, 12 meses, categorías, niveles, tareas), un informe detallado con exportación CSV, reserva diaria opcional para tareas recurrentes, aviso de límite que abre un ticket y derechos de perfil para mostrar el saldo a los gestores del cliente.</es>
+         <fr>Définissez le forfait d'heures de chaque mois sur un contrat GLPI. Le temps utilisé est la durée des tâches des tickets déjà saisies dans GLPI : aucune saisie en plus. Comprend un tableau de bord GLPI prêt à l'emploi (forfait, heures utilisées, réserve, engagé, solde libre, 12 mois, catégories, niveaux, tâches), un rapport détaillé avec export CSV, une réserve quotidienne optionnelle pour les tâches récurrentes, une alerte de limite qui ouvre un ticket et des droits de profil pour montrer le solde aux responsables du client.</fr>
+         <de>Legen Sie das Stundenkontingent jedes Monats in einem GLPI-Vertrag fest. Die genutzte Zeit ist die Dauer der bereits in GLPI erfassten Ticketaufgaben: keine zusätzliche Eingabe. Enthält ein fertiges GLPI-Dashboard (Kontingent, genutzte Stunden, Reserve, gebunden, freier Saldo, 12 Monate, Kategorien, Ebenen, Aufgaben), einen detaillierten Bericht mit CSV-Export, eine optionale tägliche Reserve für wiederkehrende Aufgaben, eine Grenzwarnung, die ein Ticket öffnet, und Profilrechte, um den Saldo den Verantwortlichen des Kunden zu zeigen.</de>
+         <it>Imposta la banca ore di ogni mese su un contratto GLPI. Il tempo usato è la durata delle attività dei ticket già registrate in GLPI: nessun inserimento in più. Include una dashboard GLPI pronta (franchigia, ore usate, riserva, impegnato, saldo libero, 12 mesi, categorie, livelli, attività), un report dettagliato con esportazione CSV, una riserva giornaliera opzionale per le attività ricorrenti, un avviso di limite che apre un ticket e diritti di profilo per mostrare il saldo ai responsabili del cliente.</it>
+      </long>
+   </description>
+   <homepage>https://github.com/RafaelSoares-Dev/hourbank</homepage>
+   <download>https://github.com/RafaelSoares-Dev/hourbank/releases</download>
+   <issues>https://github.com/RafaelSoares-Dev/hourbank/issues</issues>
+   <readme>https://github.com/RafaelSoares-Dev/hourbank/blob/main/README.md</readme>
+   <authors>
+      <author>Rafael Soares</author>
+   </authors>
+   <versions>
+      <version>
+         <num>0.22.0</num>
+         <compatibility>~11.0.0</compatibility>
+         <compatibility>~12.0.0</compatibility>
+         <download_url>https://github.com/RafaelSoares-Dev/hourbank/releases/download/0.22.0/glpi-hourbank-0.22.0.tar.bz2</download_url>
+      </version>
+   </versions>
+   <langs>
+      <lang>en_GB</lang>
+      <lang>pt_BR</lang>
+      <lang>pt_PT</lang>
+      <lang>es_ES</lang>
+      <lang>fr_FR</lang>
+      <lang>de_DE</lang>
+      <lang>it_IT</lang>
+   </langs>
+   <license>GPL v3+</license>
+   <tags>
+      <en>
+         <tag>contract</tag>
+         <tag>hours</tag>
+         <tag>allowance</tag>
+         <tag>dashboard</tag>
+      </en>
+      <pt>
+         <tag>contrato</tag>
+         <tag>banco de horas</tag>
+         <tag>franquia</tag>
+         <tag>painel</tag>
+      </pt>
+   </tags>
+</root>

@@ -1,0 +1,202 @@
+{% import 'components/form/fields_macros.html.twig' as fields %}
+{% set ro = {'disabled': not canedit} %}
+{% set hhmm = {'placeholder': 'HH:MM', 'additional_attributes': {'pattern': '[0-9]{1,6}(:[0-5][0-9])?', 'inputmode': 'numeric'}} %}
+{% set stacked = ro|merge({'full_width': true, 'is_horizontal': false}) %}
+
+{# On/off switch that shows or hides the fields that depend on it #}
+{% macro switch(name, value, label, target, canedit) %}
+  <label class="form-check form-switch mb-0">
+    <input type="hidden" name="{{ name }}" value="0">
+    <input class="form-check-input" type="checkbox" name="{{ name }}" value="1" data-hb-target="{{ target }}"
+           {{ value ? 'checked' : '' }} {{ canedit ? '' : 'disabled' }}>
+    <span class="form-check-label fw-bold">{{ label }}</span>
+  </label>
+{% endmacro %}
+{# "?" balloon with an explanation (same look as the GLPI field helpers) #}
+{% macro help(text) %}
+  <span class="form-help ms-1" data-bs-toggle="tooltip" data-bs-placement="top" data-bs-html="true" data-bs-title="{{ text|e('html_attr') }}">?</span>
+{% endmacro %}
+{% import _self as hb %}
+
+<div class="card m-2">
+  <div class="card-header">
+    <h3 class="card-title">
+      <i class="ti ti-hourglass me-2"></i>{{ __('Hour bank', 'hourbank') }}
+      <span class="text-muted ms-2">{{ entity }}</span>
+    </h3>
+  </div>
+  <form method="post" action="{{ action }}">
+    <input type="hidden" name="contracts_id" value="{{ contract.getID() }}">
+    <input type="hidden" name="_glpi_csrf_token" value="{{ csrf_token() }}">
+    <div class="card-body">
+
+      {# 1. Allowance #}
+      <section class="mb-4">
+        <div class="d-flex align-items-center gap-4 mb-2">
+          <h4 class="mb-0"><i class="ti ti-clock-hour-4 me-1"></i>{{ __('Monthly allowance', 'hourbank') }}
+          {{ hb.help(__('Hours contracted per month. Used hours are the duration of the ticket tasks of the contract entity.', 'hourbank')) }}</h4>
+          {{ hb.switch('is_active', cfg.is_active, __('Active', 'hourbank'), '', canedit) }}
+        </div>
+        {# allowance of each month: the same value 12 times or a different value per month #}
+        <div class="border rounded p-2 mb-3" data-hb-allowance>
+          <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-secondary" data-hb-year-step="-1" title="{{ __('Previous year', 'hourbank') }}"><i class="ti ti-chevron-left"></i></button>
+              <span class="btn btn-outline-secondary disabled fw-bold" data-hb-year-label>{{ allowance.year }}</span>
+              <button type="button" class="btn btn-outline-secondary" data-hb-year-step="1" title="{{ __('Next year', 'hourbank') }}"><i class="ti ti-chevron-right"></i></button>
+            </div>
+            <span class="small text-muted">{{ __('Allowance of each month (hours)', 'hourbank') }}
+              {{ hb.help(__('Type the same value for the whole year or a different value in each month. Each month uses its own allowance in the balance, the colors and the alert.', 'hourbank')) }}</span>
+            {% if canedit %}
+              <div class="input-group input-group-sm ms-auto" style="max-width: 22rem">
+                <input type="text" class="form-control" data-hb-fill placeholder="HH:MM" pattern="[0-9]{1,6}(:[0-5][0-9])?" inputmode="numeric" aria-label="{{ __('Same value for the 12 months', 'hourbank') }}">
+                <button type="button" class="btn btn-outline-secondary" data-hb-fill-apply><i class="ti ti-copy me-1"></i>{{ __('Apply to the 12 months', 'hourbank') }}</button>
+              </div>
+            {% endif %}
+          </div>
+          {% for year, months in allowance.grid %}
+            <div class="row g-2 {{ year == allowance.year ? '' : 'd-none' }}" data-hb-year="{{ year }}">
+              {% for month, value in months %}
+                <div class="col-6 col-md-3 col-xl-2">
+                  <label class="form-label small mb-0" for="hb-allow-{{ month }}">{{ allowance.names[loop.index0] }}/{{ year }}</label>
+                  <input type="text" class="form-control form-control-sm" id="hb-allow-{{ month }}" name="allowance[{{ month }}]" value="{{ value }}"
+                         placeholder="HH:MM" pattern="[0-9]{1,6}(:[0-5][0-9])?" inputmode="numeric" {{ canedit ? '' : 'disabled' }}>
+                </div>
+              {% endfor %}
+            </div>
+          {% endfor %}
+        </div>
+        <div class="row">
+          {{ fields.checkboxField('include_subentities', cfg.include_subentities, __('Count tickets of sub-entities', 'hourbank'), ro) }}
+        </div>
+      </section>
+
+      {# 2. Working days #}
+      <section class="mb-4 border-top pt-3">
+        <h4 class="mb-2"><i class="ti ti-calendar me-1"></i>{{ __('Working days', 'hourbank') }}
+          {{ hb.help(__('Used by the daily reserve. They come from the GLPI calendar (working week days minus holidays) plus the extra working days of this contract.', 'hourbank')) }}</h4>
+        <div class="row">
+          {% set cal_html %}
+            {{ workdays.calendar_dropdown|raw }}
+            <div class="small text-muted mt-1">
+              {{ __('Working days in %s', 'hourbank')|format(workdays.label) }}:
+              <strong class="text-body">{{ workdays.days }}</strong>
+              {% if workdays.extra > 0 %}({{ __('%d extra', 'hourbank')|format(workdays.extra) }}){% endif %}
+              {% if workdays.calendar is null %}({{ __('Monday to Friday', 'hourbank') }}){% endif %}
+              {{ hb.help(__('For checking only. To change it, add the missing holidays to the calendar or adjust its working days.', 'hourbank')) }}
+            </div>
+          {% endset %}
+          {{ fields.htmlField('', cal_html, __('Calendar', 'hourbank')) }}
+          {{ fields.htmlField('', workdays.picker, __('Extra working days', 'hourbank'), {'helper': __('Days the calendar does not count but the team works for this contract (e.g. a worked Saturday or an emergency weekend). Days off go to the calendar as holidays.', 'hourbank')}) }}
+        </div>
+      </section>
+
+      {# 3. Daily reserve #}
+      <section class="mb-4 border-top pt-3">
+        <h4 class="mb-2"><i class="ti ti-checklist me-1"></i>{{ __('Daily reserve (optional)', 'hourbank') }}
+          {{ hb.help(__('Hours kept aside for each remaining working day of the current month for a recurring task (e.g. a daily checklist). Zero turns it off.', 'hourbank')) }}</h4>
+        <div class="row">
+          {{ fields.textField('daily_reserve_hours', hm.reserve, __('Daily reserve (hours)', 'hourbank'), ro|merge(hhmm)) }}
+          {{ fields.nullField() }}
+        </div>
+        <p class="small fw-bold mb-1 mt-2">{{ __('How to recognize a day already done (either rule)', 'hourbank') }}</p>
+        <div class="row">
+          {{ fields.dropdownField('ITILCategory', 'reserve_itilcategories_id', cfg.reserve_itilcategories_id, __('Ticket category', 'hourbank'), ro) }}
+          {{ fields.textField('reserve_title_prefix', cfg.reserve_title_prefix, __('Ticket title starts with', 'hourbank'), ro) }}
+        </div>
+      </section>
+
+      {# 4. Limit alert #}
+      <section class="border-top pt-3">
+        <h4 class="mb-2"><i class="ti ti-bell me-1"></i>{{ __('Limit alert', 'hourbank') }}
+          {{ hb.help(__('Sent once a month, when the free balance (allowance minus used hours and reserve) reaches the limit. If the balance goes back above the limit, the next crossing alerts again.', 'hourbank')) }}</h4>
+        <p class="small text-muted mb-2"><i class="ti ti-info-circle me-1"></i>{{ __('Applies only to the current month: past and future months never send an alert.', 'hourbank') }}
+          {{ __('Checked every hour by the GLPI automatic action', 'hourbank') }} <a href="{{ cron_url }}">hourbankAlert</a>.</p>
+        {% if alert_state %}
+          <p class="small mb-2"><i class="ti ti-ticket me-1"></i>{{ __('Alert of this month: ticket', 'hourbank') }}
+            <a href="{{ alert_state.url }}">#{{ alert_state.ticket }}</a> ({{ alert_state.date }}){% if not alert_state.active %} · {{ __('balance back above the limit, alert armed again', 'hourbank') }}{% endif %}</p>
+        {% endif %}
+        <div class="row">
+          {{ fields.textField('alert_threshold_hours', hm.alert, __('Alert when free balance is at or below (hours)', 'hourbank'), ro|merge(hhmm)) }}
+          {{ fields.nullField() }}
+        </div>
+        <div class="row g-3 mt-1">
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header">{{ hb.switch('alert_by_email', cfg.alert_by_email, __('Send e-mail', 'hourbank'), 'hb-alert-email', canedit) }}</div>
+              <div class="card-body">
+                <div class="text-muted small d-none" data-hb-off="hb-alert-email">{{ __('Off', 'hourbank') }}</div>
+                <div class="row" id="hb-alert-email">
+                {{ fields.dropdownField('User', 'alert_users', alert.users, __('Users', 'hourbank'), stacked|merge({'multiple': true, 'values': alert.users, 'right': 'all', 'entity': contract.fields.entities_id, 'entity_sons': true})) }}
+                {{ fields.dropdownField('Group', 'alert_groups', alert.groups, __('Groups', 'hourbank'), stacked|merge({'multiple': true, 'values': alert.groups})) }}
+                {{ fields.textareaField('alert_emails', alert.emails, __('Other e-mail addresses (one per line)', 'hourbank'), stacked|merge({'rows': 3})) }}
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="col-lg-6">
+            <div class="card">
+              <div class="card-header">{{ hb.switch('alert_by_ticket', cfg.alert_by_ticket, __('Open a ticket', 'hourbank'), 'hb-alert-ticket', canedit) }}</div>
+              <div class="card-body">
+                <div class="text-muted small d-none" data-hb-off="hb-alert-ticket">{{ __('Off', 'hourbank') }}</div>
+                <div class="row" id="hb-alert-ticket">
+                {{ fields.dropdownField('ITILCategory', 'alert_ticket_itilcategories_id', cfg.alert_ticket_itilcategories_id, __('Category', 'hourbank'), stacked) }}
+                {{ fields.dropdownField('User', 'alert_ticket_users_id_requester', cfg.alert_ticket_users_id_requester, __('Requester', 'hourbank'), stacked|merge({'right': 'all', 'entity': contract.fields.entities_id, 'entity_sons': true})) }}
+                {{ fields.dropdownField('Group', 'alert_ticket_groups_id_assign', cfg.alert_ticket_groups_id_assign, __('Assigned to group', 'hourbank'), stacked|merge({'condition': {'is_assign': 1}})) }}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+    {% if canedit %}
+      <div class="card-footer text-end">
+        <button type="submit" name="save" value="1" class="btn btn-primary">
+          <i class="ti ti-device-floppy me-1"></i>{{ _x('button', 'Save') }}
+        </button>
+      </div>
+    {% endif %}
+  </form>
+</div>
+<script>
+  // allowance: one year at a time, and the same value for the 12 months of the year shown
+  document.querySelectorAll('[data-hb-allowance]').forEach(function (box) {
+    var years = Array.prototype.map.call(box.querySelectorAll('[data-hb-year]'), function (y) { return y.dataset.hbYear; });
+    var shown = box.querySelector('[data-hb-year]:not(.d-none)').dataset.hbYear;
+    var show = function (year) {
+      shown = year;
+      box.querySelectorAll('[data-hb-year]').forEach(function (y) { y.classList.toggle('d-none', y.dataset.hbYear !== year); });
+      box.querySelector('[data-hb-year-label]').textContent = year;
+      box.querySelectorAll('[data-hb-year-step]').forEach(function (b) {
+        var i = years.indexOf(shown) + parseInt(b.dataset.hbYearStep, 10);
+        b.disabled = i < 0 || i >= years.length;
+      });
+    };
+    box.querySelectorAll('[data-hb-year-step]').forEach(function (b) {
+      b.addEventListener('click', function () { show(years[years.indexOf(shown) + parseInt(b.dataset.hbYearStep, 10)]); });
+    });
+    var apply = box.querySelector('[data-hb-fill-apply]');
+    if (apply) {
+      apply.addEventListener('click', function () {
+        var fill = box.querySelector('[data-hb-fill]');
+        if (!fill.value || !fill.checkValidity()) { fill.reportValidity(); return; }
+        box.querySelectorAll('[data-hb-year="' + shown + '"] input').forEach(function (i) { i.value = fill.value; });
+      });
+    }
+    show(shown);
+  });
+  document.querySelectorAll('input[data-hb-target]').forEach(function (sw) {
+    var apply = function () {
+      var box = document.getElementById(sw.dataset.hbTarget);
+      if (box) {
+        box.classList.toggle('d-none', !sw.checked);
+      }
+      document.querySelectorAll('[data-hb-off="' + sw.dataset.hbTarget + '"]').forEach(function (off) {
+        off.classList.toggle('d-none', sw.checked);
+      });
+    };
+    sw.addEventListener('change', apply);
+    apply();
+  });
+</script>

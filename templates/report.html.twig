@@ -1,0 +1,373 @@
+{% macro hm(s) %}{% set m = ((s|abs + 30) / 60)|round(0, 'floor') %}{{ s < 0 ? '-' : '' }}{{ (m / 60)|round(0, 'floor') }}:{{ '%02d'|format(m % 60) }}{% endmacro %}
+
+{# Horizontal bar list: name, value and share; clicking the name filters the tasks #}
+{% macro barlist(rows, total, q, key, can_filter) %}
+  {% import _self as me %}
+  {% for r in rows %}
+    {% set pct = total > 0 ? r.seconds * 100 / total : 0 %}
+    <div class="hb-row {{ loop.index > 6 ? 'd-none hb-more' : '' }}">
+      <div class="d-flex justify-content-between small mb-1">
+        <span class="text-truncate me-2">
+          {% if can_filter %}<a href="{{ q }}&{{ key }}={{ r.id }}#tasks">{{ r.label }}</a>{% else %}{{ r.label }}{% endif %}
+          {% if r.tickets is defined %}<span class="text-muted">· {{ r.tickets }} {{ _n('ticket', 'tickets', r.tickets, 'hourbank') }}</span>{% endif %}
+        </span>
+        <span class="text-nowrap"><strong>{{ me.hm(r.seconds) }}</strong> <span class="text-muted">{{ pct|round }}%</span></span>
+      </div>
+      <div class="hb-track"><div class="bg-secondary" style="width: {{ max(pct, 0.5) }}%"></div></div>
+    </div>
+  {% endfor %}
+  {% if rows|length > 6 %}
+    <button type="button" class="btn btn-sm btn-link px-0" onclick="this.closest('.card-body').querySelectorAll('.hb-more').forEach(e => e.classList.toggle('d-none'))">{{ __('Show all (%d)', 'hourbank')|format(rows|length) }}</button>
+  {% endif %}
+{% endmacro %}
+
+{# KPI card: label + icon, big value with a share badge, one footer line #}
+{% macro kpi(label, icon, value, badge, foot, hero) %}
+  {# hero: false, or the status color of the month (green / yellow / red) #}
+  <div class="card h-100 {{ hero ? 'border-' ~ hero ~ ' border-2' : '' }}">
+    <div class="card-body d-flex flex-column">
+      <div class="d-flex justify-content-between align-items-center">
+        <span class="text-uppercase small fw-bold {{ hero ? 'text-' ~ hero : 'text-muted' }}">{{ label }}</span>
+        <span class="avatar avatar-sm {{ hero ? 'bg-' ~ hero ~ '-lt' : 'bg-secondary-lt' }}"><i class="ti {{ icon }}"></i></span>
+      </div>
+      <div class="d-flex align-items-baseline gap-2 my-2">
+        <span class="{{ hero ? 'display-6' : 'h1' }} fw-bold mb-0 hb-num">{{ value }}</span>
+        {% if badge %}<span class="badge {{ hero ? 'bg-' ~ hero ~ '-lt' : 'bg-secondary-lt' }}">{{ badge }}</span>{% endif %}
+      </div>
+      <div class="mt-auto pt-2 border-top small text-muted">{{ foot }}</div>
+    </div>
+  </div>
+{% endmacro %}
+
+{% import _self as u %}
+
+<div class="container-fluid">
+  {% if configs is empty %}
+    <div class="alert alert-info m-3">
+      {{ __('No contract with hour bank in the active entities. Open a contract (Management > Contracts) and fill in the "Hour bank" tab.', 'hourbank') }}
+    </div>
+  {% else %}
+    {% set s = data.summary %}
+    {% set q = '?config=' ~ selected ~ '&month=' ~ s.month %}
+    {% set allow = s.allowance_seconds %}
+    {% set rsv = s.reserve ? s.reserve.seconds : 0 %}
+    {% set st = data.status %}
+    {% set pct = allow > 0 ? 100 / allow : 0 %}
+
+    {# 1. Context bar: contract, month navigation, allowance, status #}
+    <div class="d-flex flex-wrap align-items-center gap-2 my-3">
+      <form method="get" class="d-flex flex-wrap align-items-center gap-2 me-auto">
+        <select name="config" class="form-select w-auto fw-bold" aria-label="{{ __('Contract', 'hourbank') }}" onchange="this.form.submit()">
+          {% for c in configs %}
+            <option value="{{ c.id }}" {{ c.id == selected ? 'selected' : '' }}>{{ c.entity }} — {{ c.contract }}</option>
+          {% endfor %}
+        </select>
+        <input type="hidden" name="month" value="{{ s.month }}">
+        <div class="btn-group" role="group" aria-label="{{ __('Month', 'hourbank') }}">
+          <a class="btn btn-outline-secondary" href="?config={{ selected }}&month={{ data.prev }}" title="{{ __('Previous month', 'hourbank') }}"><i class="ti ti-chevron-left"></i></a>
+          <span class="btn btn-outline-secondary pe-none fw-bold hb-month"><i class="ti ti-calendar me-1"></i>{{ data.month_label }}</span>
+          {% if data.next %}
+            <a class="btn btn-outline-secondary" href="?config={{ selected }}&month={{ data.next }}" title="{{ __('Next month', 'hourbank') }}"><i class="ti ti-chevron-right"></i></a>
+          {% else %}
+            <span class="btn btn-outline-secondary disabled"><i class="ti ti-chevron-right"></i></span>
+          {% endif %}
+        </div>
+      </form>
+      <div class="text-end small text-muted me-2">{{ __('Monthly allowance', 'hourbank') }}<br><strong class="text-body">{{ u.hm(allow) }}</strong></div>
+      <span class="badge bg-{{ st.color }}-lt fs-5 px-3 py-2"><i class="ti {{ st.icon }} me-1"></i>{{ st.label }}</span>
+      {% if data.dashboard %}
+        <a class="btn btn-outline-secondary" data-hb-dashboard href="{{ path('/plugins/hourbank/front/dashboard.php') }}" title="{{ __('Hour bank dashboard of GLPI: add, move and remove cards', 'hourbank') }}"><i class="ti ti-layout-dashboard me-1"></i>{{ __('Open in GLPI dashboard', 'hourbank') }}</a>
+      {% endif %}
+    </div>
+
+    {# 2. KPI cards #}
+    <div class="row g-3 mb-3">
+      <div class="col-sm-6 col-xl-3">
+        {{ u.kpi(s.balance_seconds < 0 ? __('Overage', 'hourbank') : __('Free balance', 'hourbank'), s.balance_seconds < 0 ? 'ti-alert-octagon' : 'ti-wallet',
+                 u.hm(s.balance_seconds|abs),
+                 allow > 0 ? (s.balance_seconds < 0 ? __('%d%% over', 'hourbank')|format((-s.balance_seconds * pct)|round) : __('%d%% available', 'hourbank')|format((s.balance_seconds * pct)|round)) : '',
+                 __('of %s allowance', 'hourbank')|format(u.hm(allow)), st.color) }}
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        {{ u.kpi(__('Used hours', 'hourbank'), 'ti-clock', u.hm(s.used_seconds), allow > 0 ? (s.used_seconds * pct)|round(1) ~ '%' : '',
+                 s.tasks ~ ' ' ~ _n('task', 'tasks', s.tasks, 'hourbank') ~ ' · ' ~ s.tickets ~ ' ' ~ _n('ticket', 'tickets', s.tickets, 'hourbank'), false) }}
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        {{ u.kpi(__('Reserve', 'hourbank'), 'ti-calendar-time', s.reserve ? u.hm(rsv) : '—', s.reserve and allow > 0 ? (rsv * pct)|round(1) ~ '%' : '',
+                 s.reserve ? __('%1$d of %2$d working days left', 'hourbank')|format(s.reserve.days_left, s.reserve.days_total) : __('Off', 'hourbank'), false) }}
+      </div>
+      <div class="col-sm-6 col-xl-3">
+        {% set alert_at = allow - data.alert_seconds %}
+        {% set foot = __('used + reserve', 'hourbank') %}
+        {% if data.alert_seconds > 0 and alert_at > 0 %}
+          {% set foot = s.committed_seconds < alert_at ? __('Alert at %1$s (%2$s to go)', 'hourbank')|format(u.hm(alert_at), u.hm(alert_at - s.committed_seconds)) : __('Alert level %s reached', 'hourbank')|format(u.hm(alert_at)) %}
+        {% endif %}
+        {{ u.kpi(__('Committed', 'hourbank'), 'ti-chart-pie', u.hm(s.committed_seconds), allow > 0 ? (s.committed_seconds * pct)|round(1) ~ '%' : '', foot, false) }}
+      </div>
+    </div>
+
+    {# 3. Allowance distribution #}
+    {% if allow > 0 %}
+      {% set pu = min(100, s.used_seconds * pct) %}
+      {% set pr = min(100 - pu, rsv * pct) %}
+      {% set pf = max(0, 100 - pu - pr) %}
+      {% set pa = data.alert_seconds > 0 and data.alert_seconds < allow ? (allow - data.alert_seconds) * pct : null %}
+      <div class="card mb-3">
+        <div class="card-body">
+          <div class="d-flex flex-wrap justify-content-between gap-2 mb-2">
+            <h3 class="card-title mb-0">{{ __('Allowance distribution', 'hourbank') }}</h3>
+            {% if pa is not null %}<span class="small text-muted"><span class="hb-key-limit"></span>{{ __('Alert at %s committed', 'hourbank')|format(u.hm(allow - data.alert_seconds)) }}</span>{% endif %}
+          </div>
+          <div class="position-relative">
+            <div class="d-flex hb-meter" role="img"
+                 aria-label="{{ __('Used', 'hourbank') }} {{ pu|round }}%, {{ __('Reserve', 'hourbank') }} {{ pr|round }}%, {{ __('Free', 'hourbank') }} {{ pf|round }}%">
+              {% if pu > 0 %}<div class="bg-{{ st.color }}" style="width: {{ pu }}%" data-bs-toggle="tooltip" data-bs-title="{{ __('Used', 'hourbank') }}: {{ u.hm(s.used_seconds) }} ({{ pu|round(1) }}%)"></div>{% endif %}
+              {% if pr > 0 %}<div class="bg-{{ st.color }} hb-soft" style="width: {{ pr }}%" data-bs-toggle="tooltip" data-bs-title="{{ __('Reserve', 'hourbank') }}: {{ u.hm(rsv) }} ({{ pr|round(1) }}%)"></div>{% endif %}
+              {% if pf > 0 %}<div class="bg-secondary-lt" style="width: {{ pf }}%" data-bs-toggle="tooltip" data-bs-title="{{ __('Free', 'hourbank') }}: {{ u.hm(s.balance_seconds) }} ({{ pf|round(1) }}%)"></div>{% endif %}
+            </div>
+            {% if pa is not null %}<div class="hb-limit" style="left: {{ pa }}%"></div>{% endif %}
+          </div>
+          <div class="d-flex flex-wrap justify-content-between gap-3 small text-muted mt-2">
+            <div class="d-flex flex-wrap gap-3">
+              <span><span class="hb-key bg-{{ st.color }}"></span>{{ __('Used', 'hourbank') }}: <strong class="text-body">{{ u.hm(s.used_seconds) }}</strong></span>
+              {% if s.reserve %}<span><span class="hb-key bg-{{ st.color }} hb-soft"></span>{{ __('Reserve', 'hourbank') }}: <strong class="text-body">{{ u.hm(rsv) }}</strong></span>{% endif %}
+              <span><span class="hb-key bg-secondary-lt border"></span>{{ __('Free balance', 'hourbank') }}: <strong class="text-body">{{ u.hm(max(0, s.balance_seconds)) }}</strong></span>
+            </div>
+            <span>{{ __('Total', 'hourbank') }}: <strong class="text-body">{{ u.hm(allow) }}</strong></span>
+          </div>
+        </div>
+      </div>
+    {% endif %}
+
+    {# 4. History (chart or table) + categories and levels #}
+    <div class="row g-3">
+      <div class="col-lg-7">
+        <div class="card">
+          <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+            <h3 class="card-title me-auto">{{ __('Last 12 months', 'hourbank') }}</h3>
+            <div class="btn-group btn-group-sm" role="group">
+              <button type="button" class="btn btn-outline-secondary active" data-hb-view="chart"><i class="ti ti-chart-bar me-1"></i>{{ __('Chart', 'hourbank') }}</button>
+              <button type="button" class="btn btn-outline-secondary" data-hb-view="table"><i class="ti ti-table me-1"></i>{{ __('Table', 'hourbank') }}</button>
+            </div>
+          </div>
+          <div class="card-body">
+            {% set ch = data.chart %}
+            <div data-hb-pane="chart">
+              <div class="hb-chart">
+                {% if ch.line is not null and not ch.steps %}
+                  <div class="hb-line" style="bottom: {{ ch.line }}%"><span>{{ __('Allowance', 'hourbank') }} {{ u.hm(ch.allowance) }}</span></div>
+                {% endif %}
+                {% for c in ch.cols %}
+                  <a class="hb-col" href="?config={{ selected }}&month={{ c.month }}"
+                     data-bs-toggle="tooltip" data-bs-html="true"
+                     data-bs-title="<strong>{{ c.long }}</strong><br>{{ __('Used hours', 'hourbank') }}: {{ u.hm(c.used_seconds) }}<br>{{ __('Allowance', 'hourbank') }}: {{ u.hm(c.allowance_seconds) }}{% if c.reserve %}<br>{{ __('Reserve', 'hourbank') }}: {{ u.hm(c.reserve.seconds) }}{% endif %}<br>{{ c.over ? __('Overage', 'hourbank') : __('Free balance', 'hourbank') }}: {{ u.hm(c.balance_seconds|abs) }}">
+                    {% if ch.steps and c.line is not null %}<span class="hb-cap" style="bottom: {{ c.line }}%"></span>{% endif %}
+                    {% if c.selected and c.used_seconds > 0 %}<span class="hb-val">{{ u.hm(c.used_seconds) }}</span>{% endif %}
+                    {% if c.rheight > 0 %}<span class="hb-bar bg-{{ c.color }} hb-soft hb-top" style="height: {{ c.rheight }}%"></span>{% endif %}
+                    <span class="hb-bar bg-{{ c.color }} {{ c.selected ? '' : 'hb-dim' }} {{ c.rheight > 0 ? 'hb-under' : '' }}" style="height: {{ c.used_seconds > 0 ? max(c.height, 1) : 0 }}%"></span>
+                  </a>
+                {% endfor %}
+              </div>
+              <div class="hb-axis">
+                {% for c in ch.cols %}
+                  <span class="{{ c.selected ? 'fw-bold text-body' : '' }}">{{ c.short }}{% if loop.first or c.month ends with '-01' %}<br>{{ c.year }}{% endif %}</span>
+                {% endfor %}
+              </div>
+              <div class="small text-muted mt-2 d-flex flex-wrap gap-3">
+                <span><span class="hb-key bg-green"></span>{{ __('Within the allowance', 'hourbank') }}</span>
+                <span><span class="hb-key bg-yellow"></span>{{ __('Near the limit', 'hourbank') }}</span>
+                <span><span class="hb-key bg-red"></span>{{ __('Over the allowance', 'hourbank') }}</span>
+                <span><span class="hb-key bg-secondary hb-soft"></span>{{ __('Reserve', 'hourbank') }} ({{ __('lighter', 'hourbank') }})</span>
+                <span><span class="hb-key-line"></span>{{ __('Allowance', 'hourbank') }}</span>
+                <span>{{ __('Click a month to open it.', 'hourbank') }}</span>
+              </div>
+            </div>
+            <div data-hb-pane="table" class="d-none">
+              <label class="form-check form-switch small mb-2">
+                <input class="form-check-input" type="checkbox" onchange="this.closest('[data-hb-pane]').querySelectorAll('tr[data-empty]').forEach(r => r.classList.toggle('d-none', this.checked))">
+                <span class="form-check-label">{{ __('Hide months without use', 'hourbank') }}</span>
+              </label>
+              <div class="table-responsive">
+                <table class="table table-sm table-hover mb-0">
+                  <thead><tr><th>{{ __('Month', 'hourbank') }}</th><th class="text-end">{{ __('Tasks', 'hourbank') }}</th><th class="text-end">{{ __('Tickets', 'hourbank') }}</th><th class="text-end">{{ __('Used hours', 'hourbank') }}</th><th class="text-end">{{ __('Balance', 'hourbank') }}</th></tr></thead>
+                  <tbody>
+                    {% for c in ch.cols|reverse %}
+                      <tr {{ c.used_seconds == 0 ? 'data-empty' : '' }} class="{{ c.selected ? 'table-active fw-bold' : '' }}">
+                        <td><a href="?config={{ selected }}&month={{ c.month }}">{{ c.long }}</a></td>
+                        <td class="text-end">{{ c.tasks }}</td>
+                        <td class="text-end">{{ c.tickets }}</td>
+                        <td class="text-end">{{ u.hm(c.used_seconds) }}</td>
+                        <td class="text-end {{ c.over ? 'text-danger' : '' }}">{{ u.hm(c.balance_seconds) }}</td>
+                      </tr>
+                    {% endfor %}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-5 d-flex flex-column gap-3">
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-category me-1 text-muted"></i>{{ __('Categories of the period', 'hourbank') }}</h3></div>
+          <div class="card-body">
+            {% if s.categories is empty %}<span class="text-muted">—</span>{% endif %}
+            {{ u.barlist(s.categories, s.used_seconds, q, 'category', data.tasks is not null) }}
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><h3 class="card-title"><i class="ti ti-stack-2 me-1 text-muted"></i>{{ __('Hours by level', 'hourbank') }}</h3></div>
+          <div class="card-body">
+            {% if s.levels is empty %}<span class="text-muted">—</span>{% endif %}
+            {{ u.barlist(s.levels, s.used_seconds, q, 'level', data.tasks is not null) }}
+          </div>
+        </div>
+      </div>
+    </div>
+
+    {# 5. Tasks: level filter, search, sort, details panel #}
+    {% if data.tasks is not null %}
+      {% set f = data.filters %}
+      {% set fq = (f.category is not null ? '&category=' ~ f.category : '') ~ (f.level is not null ? '&level=' ~ (f.level is iterable ? 'mygroups' : f.level) : '') %}
+      {% set total = 0 %}{% for t in data.tasks %}{% set total = total + t.seconds %}{% endfor %}
+      <div class="card mt-3" id="tasks" data-hb-tasks>
+        <div class="card-header d-flex flex-wrap gap-2 align-items-center">
+          <h3 class="card-title me-auto">{{ __('Tasks', 'hourbank') }} <span class="badge bg-secondary-lt ms-1" data-hb-count>{{ data.tasks|length }}</span></h3>
+          {% set levels = {} %}{% for t in data.tasks %}{% set levels = levels|merge({('g' ~ t.groups_id): t.level}) %}{% endfor %}
+          {% if levels|length > 1 %}
+            <select class="form-select form-select-sm w-auto" data-hb-level aria-label="{{ __('Level', 'hourbank') }}">
+              <option value="">{{ __('All levels', 'hourbank') }}</option>
+              {% for k, label in levels|sort %}<option value="{{ k }}">{{ label }}</option>{% endfor %}
+            </select>
+          {% endif %}
+          <div class="input-icon">
+            <span class="input-icon-addon"><i class="ti ti-search"></i></span>
+            <input type="search" class="form-control form-control-sm" data-hb-search placeholder="{{ __('Search ticket or title', 'hourbank') }}">
+          </div>
+          {% if fq %}<a class="btn btn-sm btn-outline-secondary" href="{{ q }}#tasks"><i class="ti ti-filter-off me-1"></i>{{ __('Clear filter', 'hourbank') }}</a>{% endif %}
+          <a class="btn btn-sm btn-primary" data-hb-export href="{{ path('/plugins/hourbank/front/export.php') }}{{ q ~ fq }}"><i class="ti ti-download me-1"></i>{{ __('Export CSV', 'hourbank') }}</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-vcenter table-hover card-table">
+            <thead>
+              <tr>
+                <th><button type="button" class="table-sort" data-hb-sort="ticket">{{ __('Ticket', 'hourbank') }}</button></th>
+                <th><button type="button" class="table-sort" data-hb-sort="title">{{ __('Title', 'hourbank') }}</button></th>
+                <th><button type="button" class="table-sort" data-hb-sort="date">{{ __('Task date', 'hourbank') }}</button></th>
+                <th>{{ __('Level', 'hourbank') }}</th>
+                <th class="text-end"><button type="button" class="table-sort" data-hb-sort="seconds">{{ __('Hours', 'hourbank') }}</button></th>
+                {% if data.descriptions %}<th class="text-center">{{ __('Description', 'hourbank') }}</th>{% endif %}
+              </tr>
+            </thead>
+            <tbody>
+              {% for t in data.tasks %}
+                <tr data-level="g{{ t.groups_id }}" data-ticket="{{ t.tickets_id }}" data-title="{{ t.ticket_name|lower }}" data-date="{{ t.datetime }}" data-seconds="{{ t.seconds }}">
+                  <td><a class="badge bg-blue-lt" href="{{ path('/front/ticket.form.php') }}?id={{ t.tickets_id }}">#{{ t.tickets_id }}</a></td>
+                  <td>{{ t.ticket_name }}{% if t.is_private %} <i class="ti ti-lock text-muted" title="{{ __('Private', 'hourbank') }}"></i>{% endif %}</td>
+                  <td class="text-nowrap text-muted">{{ t.date_display }}</td>
+                  <td><span class="badge {{ t.groups_id > 0 ? 'bg-purple-lt' : 'bg-secondary-lt' }}">{{ t.level }}</span></td>
+                  <td class="text-end fw-bold hb-num">{{ u.hm(t.seconds) }}</td>
+                  {% if data.descriptions %}
+                    <td class="text-center">
+                      {% if t.description %}
+                        <button type="button" class="btn btn-sm btn-ghost-secondary" data-bs-toggle="offcanvas" data-bs-target="#hb-task-{{ loop.index }}"><i class="ti ti-file-text me-1"></i>{{ __('Read', 'hourbank') }}</button>
+                        <div class="offcanvas offcanvas-end" tabindex="-1" id="hb-task-{{ loop.index }}">
+                          <div class="offcanvas-header">
+                            <h3 class="offcanvas-title"><span class="badge bg-blue-lt me-2">#{{ t.tickets_id }}</span>{{ __('Task details', 'hourbank') }}</h3>
+                            <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+                          </div>
+                          <div class="offcanvas-body text-start">
+                            <div class="small text-uppercase text-muted fw-bold">{{ __('Title', 'hourbank') }}</div>
+                            <div class="h3">{{ t.ticket_name }}</div>
+                            <div class="row g-2 my-3 p-2 bg-secondary-lt rounded">
+                              <div class="col-6"><div class="small text-muted">{{ __('Task date', 'hourbank') }}</div>{{ t.date_display }}</div>
+                              <div class="col-6"><div class="small text-muted">{{ __('Hours', 'hourbank') }}</div><strong>{{ u.hm(t.seconds) }}</strong></div>
+                              <div class="col-6"><div class="small text-muted">{{ __('Level', 'hourbank') }}</div>{{ t.level }}</div>
+                              <div class="col-6"><div class="small text-muted">{{ __('Category', 'hourbank') }}</div>{{ t.category }}</div>
+                            </div>
+                            <div class="small text-uppercase text-muted fw-bold">{{ __('Description', 'hourbank') }}</div>
+                            <div class="mt-1 p-3 border rounded" style="white-space: pre-line">{{ t.description }}</div>
+                          </div>
+                        </div>
+                      {% else %}
+                        <span class="text-muted">—</span>
+                      {% endif %}
+                    </td>
+                  {% endif %}
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+        <div class="card-footer d-flex flex-wrap justify-content-between small text-muted">
+          <span data-hb-shown>{{ __('Showing %1$d of %2$d tasks', 'hourbank')|format(data.tasks|length, data.tasks|length) }}</span>
+          <span>{{ __('Total shown', 'hourbank') }}: <strong class="text-body fs-4 hb-num" data-hb-total>{{ u.hm(total) }}</strong></span>
+        </div>
+      </div>
+    {% endif %}
+    <p class="text-muted small mt-2">{{ __('Time zone (GLPI setting)', 'hourbank') }}: {{ data.timezone }}</p>
+  {% endif %}
+</div>
+
+<script>
+  (function () {
+    // Chart / table switch
+    document.querySelectorAll('[data-hb-view]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var card = btn.closest('.card');
+        card.querySelectorAll('[data-hb-view]').forEach(function (b) { b.classList.toggle('active', b === btn); });
+        card.querySelectorAll('[data-hb-pane]').forEach(function (p) { p.classList.toggle('d-none', p.dataset.hbPane !== btn.dataset.hbView); });
+      });
+    });
+
+    // Tasks: level filter, search, sort, footer totals
+    var box = document.querySelector('[data-hb-tasks]');
+    if (!box) { return; }
+    var tbody = box.querySelector('tbody');
+    var rows = Array.prototype.slice.call(tbody.rows);
+    var level = '';
+    var hm = function (s) { var m = Math.floor((s + 30) / 60); return Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0'); };
+    var shownTpl = {{ __('Showing %1$d of %2$d tasks', 'hourbank')|json_encode|raw }};
+    var apply = function () {
+      var term = (box.querySelector('[data-hb-search]').value || '').toLowerCase().trim();
+      var shown = 0, total = 0;
+      rows.forEach(function (r) {
+        var ok = (!level || r.dataset.level === level)
+          && (!term || r.dataset.title.indexOf(term) !== -1 || r.dataset.ticket.indexOf(term) !== -1);
+        r.classList.toggle('d-none', !ok);
+        if (ok) { shown++; total += parseInt(r.dataset.seconds, 10); }
+      });
+      box.querySelector('[data-hb-count]').textContent = shown;
+      box.querySelector('[data-hb-total]').textContent = hm(total);
+      box.querySelector('[data-hb-shown]').textContent = shownTpl.replace('%1$d', shown).replace('%2$d', rows.length);
+    };
+    var levelSelect = box.querySelector('select[data-hb-level]');
+    if (levelSelect) {
+      var exp = box.querySelector('[data-hb-export]');
+      var base = exp.getAttribute('href').replace(/&level=\d+/, '');
+      levelSelect.addEventListener('change', function () {
+        level = levelSelect.value;
+        // the CSV follows the chosen level
+        exp.setAttribute('href', base + (level ? '&level=' + level.substring(1) : ''));
+        apply();
+      });
+    }
+    box.querySelector('[data-hb-search]').addEventListener('input', apply);
+    var sortKey = null, asc = true;
+    box.querySelectorAll('[data-hb-sort]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var key = b.dataset.hbSort;
+        asc = (sortKey === key) ? !asc : true;
+        sortKey = key;
+        box.querySelectorAll('[data-hb-sort]').forEach(function (x) { x.classList.remove('asc', 'desc'); });
+        b.classList.add(asc ? 'asc' : 'desc');
+        rows.sort(function (a, c) {
+          var va = a.dataset[key], vc = c.dataset[key];
+          if (key === 'seconds' || key === 'ticket') { va = parseInt(va, 10); vc = parseInt(vc, 10); }
+          return (va < vc ? -1 : va > vc ? 1 : 0) * (asc ? 1 : -1);
+        });
+        rows.forEach(function (r) { tbody.appendChild(r); });
+      });
+    });
+  })();
+</script>

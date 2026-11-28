@@ -1,0 +1,475 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: hourbank\n"
+"Language: de_DE\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%1$d of %2$d working days left"
+msgstr "%1$d von %2$d Arbeitstagen übrig"
+
+msgid "%d extra"
+msgstr "%d zusätzlich"
+
+msgid "Active"
+msgstr "Aktiv"
+
+msgid "Alert threshold (minutes)"
+msgstr "Warnschwelle (Minuten)"
+
+msgid "Alert when free balance is at or below (hours)"
+msgstr "Warnen, wenn das freie Guthaben höchstens beträgt (Stunden)"
+
+msgid "Allowance"
+msgstr "Kontingent"
+
+msgid "Assigned to group"
+msgstr "Der Gruppe zugewiesen"
+
+msgid "Balance"
+msgstr "Saldo"
+
+msgid "Calendar"
+msgstr "Kalender"
+
+msgid "Categories of the period"
+msgstr "Kategorien des Zeitraums"
+
+msgid "Category"
+msgstr "Kategorie"
+
+msgid "Clear filter"
+msgstr "Filter entfernen"
+
+msgid "Committed"
+msgstr "Gebunden"
+
+msgid "Configure"
+msgstr "Konfigurieren"
+
+msgid "Contract"
+msgstr "Vertrag"
+
+msgid "Count tickets of sub-entities"
+msgstr "Tickets der Untereinheiten mitzählen"
+
+msgid "Daily reserve (hours)"
+msgstr "Tägliche Reserve (Stunden)"
+
+msgid "Daily reserve (minutes)"
+msgstr "Tägliche Reserve (Minuten)"
+
+msgid "Daily reserve (optional)"
+msgstr "Tägliche Reserve (optional)"
+
+msgid "Days the calendar does not count but the team works for this contract (e.g. a worked Saturday or an emergency weekend). Days off go to the calendar as holidays."
+msgstr "Tage, die der Kalender nicht zählt, an denen das Team aber für diesen Vertrag arbeitet (z. B. ein gearbeiteter Samstag oder ein Notfall-Wochenende). Freie Tage werden im Kalender als Feiertage eingetragen."
+
+msgid "Description"
+msgstr "Beschreibung"
+
+msgid "Export CSV"
+msgstr "CSV exportieren"
+
+msgid "Extra working days"
+msgstr "Zusätzliche Arbeitstage"
+
+msgid "For checking only. To change it, add the missing holidays to the calendar or adjust its working days."
+msgstr "Nur zur Kontrolle. Zum Ändern die fehlenden Feiertage im Kalender eintragen oder dessen Arbeitstage anpassen."
+
+msgid "GLPI default (%s)"
+msgstr "GLPI-Standard (%s)"
+
+msgid "Groups"
+msgstr "Gruppen"
+
+msgid "Hour bank"
+msgstr "Stundenkonto"
+
+msgid "Hour bank of the entities of this profile"
+msgstr "Stundenkonto der Einheiten dieses Profils"
+
+msgid "Hour bank settings saved."
+msgstr "Einstellungen des Stundenkontos gespeichert."
+
+msgid "Hours"
+msgstr "Stunden"
+
+msgid "Hours (HH:MM)"
+msgstr "Stunden (HH:MM)"
+
+msgid "Hours by level"
+msgstr "Stunden nach Ebene"
+
+msgid "Hours contracted per month. Used hours are the duration of the ticket tasks of the contract entity."
+msgstr "Pro Monat vertraglich vereinbarte Stunden. Verbrauchte Stunden sind die Dauer der Ticketaufgaben der Vertragseinheit."
+
+msgid "Hours kept aside for each remaining working day of the current month for a recurring task (e.g. a daily checklist). Zero turns it off."
+msgstr "Stunden, die für jeden verbleibenden Arbeitstag des laufenden Monats für eine wiederkehrende Aufgabe (z. B. eine tägliche Checkliste) zurückgehalten werden. Null schaltet sie ab."
+
+msgid "How to recognize a day already done (either rule)"
+msgstr "Woran ein bereits erledigter Tag erkannt wird (eine der beiden Regeln)"
+
+msgid "Invalid date in extra working days: %s"
+msgstr "Ungültiges Datum bei den zusätzlichen Arbeitstagen: %s"
+
+msgid "Invalid e-mail address: %s"
+msgstr "Ungültige E-Mail-Adresse: %s"
+
+msgid "Invalid value: %s (use hours:minutes, e.g. 190:00)"
+msgstr "Ungültiger Wert: %s (Stunden:Minuten verwenden, z. B. 190:00)"
+
+msgid "Last 12 months"
+msgstr "Letzte 12 Monate"
+
+msgid "Level"
+msgstr "Ebene"
+
+msgid "Level %s"
+msgstr "Ebene %s"
+
+msgid "Limit alert"
+msgstr "Grenzwertwarnung"
+
+msgid "Minutes"
+msgstr "Minuten"
+
+msgid "Monday to Friday"
+msgstr "Montag bis Freitag"
+
+msgid "Monday to Friday (no calendar chosen)"
+msgstr "Montag bis Freitag (kein Kalender gewählt)"
+
+msgid "Month"
+msgstr "Monat"
+
+msgid "Monthly allowance"
+msgstr "Monatliches Kontingent"
+
+msgid "Monthly allowance (hours)"
+msgstr "Monatliches Kontingent (Stunden)"
+
+msgid "Monthly allowance (minutes)"
+msgstr "Monatliches Kontingent (Minuten)"
+
+msgid "No category"
+msgstr "Ohne Kategorie"
+
+msgid "No contract with hour bank in the active entities. Open a contract (Management > Contracts) and fill in the \"Hour bank\" tab."
+msgstr "Kein Vertrag mit Stundenkonto in den aktiven Einheiten. Öffnen Sie einen Vertrag (Verwaltung > Verträge) und füllen Sie die Registerkarte „Stundenkonto“ aus."
+
+msgid "No level"
+msgstr "Ohne Ebene"
+
+msgid "Off"
+msgstr "Aus"
+
+msgid "Open a ticket"
+msgstr "Ticket eröffnen"
+
+msgid "Other e-mail addresses (one per line)"
+msgstr "Weitere E-Mail-Adressen (eine pro Zeile)"
+
+msgid "Overage"
+msgstr "Überschreitung"
+
+msgid "Private"
+msgstr "Privat"
+
+msgid "Read balance"
+msgstr "Saldo anzeigen"
+
+msgid "Requester"
+msgstr "Anfragender"
+
+msgid "Reserve"
+msgstr "Reserve"
+
+msgid "Reserve: ticket title prefix"
+msgstr "Reserve: Anfang des Tickettitels"
+
+msgid "See task descriptions"
+msgstr "Aufgabenbeschreibungen anzeigen"
+
+msgid "See tasks"
+msgstr "Aufgaben anzeigen"
+
+msgid "Send e-mail"
+msgstr "E-Mail senden"
+
+msgid "Sent once a month, when the free balance (allowance minus used hours and reserve) reaches the limit. If the balance goes back above the limit, the next crossing alerts again."
+msgstr "Wird einmal pro Monat gesendet, wenn das freie Guthaben (Kontingent minus verbrauchte Stunden und Reserve) den Grenzwert erreicht. Steigt das Guthaben wieder über den Grenzwert, warnt das nächste Unterschreiten erneut."
+
+msgid "TOTAL"
+msgstr "SUMME"
+
+msgid "Task date"
+msgstr "Datum der Aufgabe"
+
+msgid "Tasks"
+msgstr "Aufgaben"
+
+msgid "Ticket"
+msgstr "Ticket"
+
+msgid "Ticket category"
+msgstr "Ticketkategorie"
+
+msgid "Ticket title starts with"
+msgstr "Tickettitel beginnt mit"
+
+msgid "Tickets"
+msgstr "Tickets"
+
+msgid "Time zone"
+msgstr "Zeitzone"
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Used"
+msgstr "Verbraucht"
+
+msgid "Used by the daily reserve. They come from the GLPI calendar (working week days minus holidays) plus the extra working days of this contract."
+msgstr "Werden von der täglichen Reserve verwendet. Sie stammen aus dem GLPI-Kalender (Arbeitstage der Woche minus Feiertage) zuzüglich der zusätzlichen Arbeitstage dieses Vertrags."
+
+msgid "Used hours"
+msgstr "Verbrauchte Stunden"
+
+msgid "Users"
+msgstr "Benutzer"
+
+msgid "Working days"
+msgstr "Arbeitstage"
+
+msgid "Working days in %s"
+msgstr "Arbeitstage im %s"
+
+msgid "calendar"
+msgstr "Kalender"
+
+msgid "reserve"
+msgstr "Reserve"
+
+msgid "tasks"
+msgstr "Aufgaben"
+
+msgid "tickets"
+msgstr "Tickets"
+
+msgid "Time zone (GLPI setting)"
+msgstr "Zeitzone (GLPI-Einstellung)"
+
+msgid "Free balance"
+msgstr "Freies Guthaben"
+
+msgid "of %s allowance"
+msgstr "von %s Kontingent"
+
+msgid "used + reserve"
+msgstr "verbraucht + Reserve"
+
+msgid "Free"
+msgstr "Frei"
+
+msgid "Alert at %s committed"
+msgstr "Warnung bei %s gebunden"
+
+msgid "Over the allowance"
+msgstr "Über dem Kontingent"
+
+msgid "Near the limit"
+msgstr "Nahe am Grenzwert"
+
+msgid "Within the allowance"
+msgstr "Im Kontingent"
+
+msgid "Show all (%d)"
+msgstr "Alle anzeigen (%d)"
+
+msgid "Click a month to open it."
+msgstr "Klicken Sie auf einen Monat, um ihn zu öffnen."
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] "Ticket"
+msgstr[1] "Tickets"
+
+msgid "%d%% available"
+msgstr "%d%% verfügbar"
+
+msgid "Alert at %1$s (%2$s to go)"
+msgstr "Warnung bei %1$s (noch %2$s)"
+
+msgid "Alert level %s reached"
+msgstr "Warnstufe %s erreicht"
+
+msgid "Allowance distribution"
+msgstr "Verteilung des Kontingents"
+
+msgid "Total"
+msgstr "Summe"
+
+msgid "Chart"
+msgstr "Diagramm"
+
+msgid "Table"
+msgstr "Tabelle"
+
+msgid "Hide months without use"
+msgstr "Monate ohne Verbrauch ausblenden"
+
+msgid "Previous month"
+msgstr "Vorheriger Monat"
+
+msgid "Next month"
+msgstr "Nächster Monat"
+
+msgid "All"
+msgstr "Alle"
+
+msgid "Search ticket or title"
+msgstr "Ticket oder Titel suchen"
+
+msgid "Read"
+msgstr "Lesen"
+
+msgid "Task details"
+msgstr "Aufgabendetails"
+
+msgid "Showing %1$d of %2$d tasks"
+msgstr "%1$d von %2$d Aufgaben angezeigt"
+
+msgid "Total shown"
+msgstr "Angezeigte Summe"
+
+msgid "task"
+msgid_plural "tasks"
+msgstr[0] "Aufgabe"
+msgstr[1] "Aufgaben"
+
+msgid "%d%% over"
+msgstr "%d%% darüber"
+
+msgid "All levels"
+msgstr "Alle Ebenen"
+
+msgid "%d contracts in the active entities: select one entity to see its hour bank."
+msgstr "%d Verträge in den aktiven Einheiten: Wählen Sie eine Einheit, um ihr Stundenkonto zu sehen."
+
+msgid "Hour bank: 12 months"
+msgstr "Stundenkonto: 12 Monate"
+
+msgid "Hour bank: bars"
+msgstr "Stundenkonto: Balken"
+
+msgid "Hour bank: distribution"
+msgstr "Stundenkonto: Verteilung"
+
+msgid "Hour bank: indicator"
+msgstr "Stundenkonto: Kennzahl"
+
+msgid "No contract with hour bank in the active entities."
+msgstr "Kein Vertrag mit Stundenkonto in den aktiven Einheiten."
+
+msgid "The hour bank card could not be loaded."
+msgstr "Die Karte des Stundenkontos konnte nicht geladen werden."
+
+msgid "You do not have the right to see the hour bank."
+msgstr "Sie haben kein Recht, das Stundenkonto zu sehen."
+
+msgid "Hour bank: tasks"
+msgstr "Stundenkonto: Aufgaben"
+
+msgid "Open in GLPI dashboard"
+msgstr "Im GLPI-Dashboard öffnen"
+
+
+msgid "See all"
+msgstr "Alle anzeigen"
+
+msgid "Showing the %1$d most recent of %2$d."
+msgstr "Die %1$d neuesten von %2$d werden angezeigt."
+
+msgid "You do not have the right to see the tasks of the hour bank."
+msgstr "Sie haben kein Recht, die Aufgaben des Stundenkontos zu sehen."
+
+msgid "Hour bank dashboard of GLPI: add, move and remove cards"
+msgstr "Stundenkonto-Dashboard in GLPI: Karten hinzufügen, verschieben und entfernen"
+
+msgid "The hour bank dashboard does not exist or is not shared with your profile."
+msgstr "Das Stundenkonto-Dashboard existiert nicht oder ist nicht für Ihr Profil freigegeben."
+
+msgid "Detailed report"
+msgstr "Detaillierter Bericht"
+
+msgid "lighter"
+msgstr "heller"
+
+msgid "Filtered by the dashboard filters"
+msgstr "Durch die Dashboard-Filter gefiltert"
+
+msgid "filtered"
+msgstr "gefiltert"
+
+msgid "Allowance of %1$s: %2$s → %3$s"
+msgstr "Kontingent für %1$s: %2$s → %3$s"
+
+msgid "Previous year"
+msgstr "Vorjahr"
+
+msgid "Next year"
+msgstr "Folgejahr"
+
+msgid "Allowance of each month (hours)"
+msgstr "Kontingent je Monat (Stunden)"
+
+msgid "Type the same value for the whole year or a different value in each month. Each month uses its own allowance in the balance, the colors and the alert."
+msgstr "Geben Sie denselben Wert für das ganze Jahr oder je Monat einen anderen Wert ein. Jeder Monat nutzt sein eigenes Kontingent für Saldo, Farben und Warnung."
+
+msgid "Same value for the 12 months"
+msgstr "Gleicher Wert für alle 12 Monate"
+
+msgid "Apply to the 12 months"
+msgstr "Auf 12 Monate anwenden"
+
+msgid "Applies only to the current month: past and future months never send an alert."
+msgstr "Gilt nur für den aktuellen Monat: vergangene und künftige Monate lösen nie eine Warnung aus."
+
+msgid "Hour bank: limit alert of the current month (opens a ticket)"
+msgstr "Stundenkonto: Grenzwarnung des laufenden Monats (öffnet ein Ticket)"
+
+msgid "%1$s: balance above the limit again, alert armed"
+msgstr "%1$s: Saldo wieder über der Grenze, Warnung neu aktiviert"
+
+msgid "%s: the alert ticket could not be opened"
+msgstr "%s: Das Warnticket konnte nicht geöffnet werden"
+
+msgid "%1$s: limit reached, ticket %2$d opened"
+msgstr "%1$s: Grenze erreicht, Ticket %2$d geöffnet"
+
+msgid "The free balance of the hour bank reached the alert limit."
+msgstr "Der freie Saldo des Stundenkontos hat die Warngrenze erreicht."
+
+msgid "Alert limit (free balance)"
+msgstr "Warngrenze (freier Saldo)"
+
+msgid "Hour bank: alert limit reached - %1$s - %2$s"
+msgstr "Stundenkonto: Warngrenze erreicht - %1$s - %2$s"
+
+msgid "Checked every hour by the GLPI automatic action"
+msgstr "Stündlich geprüft durch die automatische GLPI-Aktion"
+
+msgid "Alert of this month: ticket"
+msgstr "Warnung dieses Monats: Ticket"
+
+msgid "balance back above the limit, alert armed again"
+msgstr "Saldo wieder über der Grenze, Warnung neu aktiviert"
+
+msgid "The hour bank balance reached %1$s used hours and the alert is set to warn when the free balance is %2$s."
+msgstr "Das Stundenkonto hat %1$s genutzte Stunden erreicht; die Warnung ist so eingestellt, dass sie bei %2$s freiem Saldo auslöst."
+
+msgid "Hour bank alert - %1$s - %2$s"
+msgstr "Warnung Stundenkonto - %1$s - %2$s"

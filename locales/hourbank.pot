@@ -1,0 +1,431 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: hourbank\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+
+msgid "%1$d of %2$d working days left"
+msgstr ""
+
+msgid "%1$s: balance above the limit again, alert armed"
+msgstr ""
+
+msgid "%1$s: limit reached, ticket %2$d opened"
+msgstr ""
+
+msgid "%d contracts in the active entities: select one entity to see its hour bank."
+msgstr ""
+
+msgid "%d extra"
+msgstr ""
+
+msgid "%d%% available"
+msgstr ""
+
+msgid "%d%% over"
+msgstr ""
+
+msgid "%s: the alert ticket could not be opened"
+msgstr ""
+
+msgid "Active"
+msgstr ""
+
+msgid "Alert at %1$s (%2$s to go)"
+msgstr ""
+
+msgid "Alert at %s committed"
+msgstr ""
+
+msgid "Alert level %s reached"
+msgstr ""
+
+msgid "Alert of this month: ticket"
+msgstr ""
+
+msgid "Alert threshold (minutes)"
+msgstr ""
+
+msgid "Alert when free balance is at or below (hours)"
+msgstr ""
+
+msgid "All levels"
+msgstr ""
+
+msgid "Allowance"
+msgstr ""
+
+msgid "Allowance distribution"
+msgstr ""
+
+msgid "Allowance of %1$s: %2$s → %3$s"
+msgstr ""
+
+msgid "Allowance of each month (hours)"
+msgstr ""
+
+msgid "Applies only to the current month: past and future months never send an alert."
+msgstr ""
+
+msgid "Apply to the 12 months"
+msgstr ""
+
+msgid "Assigned to group"
+msgstr ""
+
+msgid "Balance"
+msgstr ""
+
+msgid "Calendar"
+msgstr ""
+
+msgid "Categories of the period"
+msgstr ""
+
+msgid "Category"
+msgstr ""
+
+msgid "Chart"
+msgstr ""
+
+msgid "Checked every hour by the GLPI automatic action"
+msgstr ""
+
+msgid "Clear filter"
+msgstr ""
+
+msgid "Click a month to open it."
+msgstr ""
+
+msgid "Committed"
+msgstr ""
+
+msgid "Configure"
+msgstr ""
+
+msgid "Contract"
+msgstr ""
+
+msgid "Count tickets of sub-entities"
+msgstr ""
+
+msgid "Daily reserve (hours)"
+msgstr ""
+
+msgid "Daily reserve (minutes)"
+msgstr ""
+
+msgid "Daily reserve (optional)"
+msgstr ""
+
+msgid "Days the calendar does not count but the team works for this contract (e.g. a worked Saturday or an emergency weekend). Days off go to the calendar as holidays."
+msgstr ""
+
+msgid "Description"
+msgstr ""
+
+msgid "Detailed report"
+msgstr ""
+
+msgid "Export CSV"
+msgstr ""
+
+msgid "Extra working days"
+msgstr ""
+
+msgid "Filtered by the dashboard filters"
+msgstr ""
+
+msgid "For checking only. To change it, add the missing holidays to the calendar or adjust its working days."
+msgstr ""
+
+msgid "Free"
+msgstr ""
+
+msgid "Free balance"
+msgstr ""
+
+msgid "Groups"
+msgstr ""
+
+msgid "Hide months without use"
+msgstr ""
+
+msgid "Hour bank"
+msgstr ""
+
+msgid "Hour bank alert - %1$s - %2$s"
+msgstr ""
+
+msgid "Hour bank dashboard of GLPI: add, move and remove cards"
+msgstr ""
+
+msgid "Hour bank of the entities of this profile"
+msgstr ""
+
+msgid "Hour bank settings saved."
+msgstr ""
+
+msgid "Hour bank: 12 months"
+msgstr ""
+
+msgid "Hour bank: bars"
+msgstr ""
+
+msgid "Hour bank: distribution"
+msgstr ""
+
+msgid "Hour bank: indicator"
+msgstr ""
+
+msgid "Hour bank: limit alert of the current month (opens a ticket)"
+msgstr ""
+
+msgid "Hour bank: tasks"
+msgstr ""
+
+msgid "Hours"
+msgstr ""
+
+msgid "Hours (HH:MM)"
+msgstr ""
+
+msgid "Hours by level"
+msgstr ""
+
+msgid "Hours contracted per month. Used hours are the duration of the ticket tasks of the contract entity."
+msgstr ""
+
+msgid "Hours kept aside for each remaining working day of the current month for a recurring task (e.g. a daily checklist). Zero turns it off."
+msgstr ""
+
+msgid "How to recognize a day already done (either rule)"
+msgstr ""
+
+msgid "Invalid date in extra working days: %s"
+msgstr ""
+
+msgid "Invalid e-mail address: %s"
+msgstr ""
+
+msgid "Invalid value: %s (use hours:minutes, e.g. 190:00)"
+msgstr ""
+
+msgid "Last 12 months"
+msgstr ""
+
+msgid "Level"
+msgstr ""
+
+msgid "Level %s"
+msgstr ""
+
+msgid "Limit alert"
+msgstr ""
+
+msgid "Minutes"
+msgstr ""
+
+msgid "Monday to Friday"
+msgstr ""
+
+msgid "Month"
+msgstr ""
+
+msgid "Monthly allowance"
+msgstr ""
+
+msgid "Monthly allowance (minutes)"
+msgstr ""
+
+msgid "Near the limit"
+msgstr ""
+
+msgid "Next month"
+msgstr ""
+
+msgid "Next year"
+msgstr ""
+
+msgid "No category"
+msgstr ""
+
+msgid "No contract with hour bank in the active entities."
+msgstr ""
+
+msgid "No contract with hour bank in the active entities. Open a contract (Management > Contracts) and fill in the \"Hour bank\" tab."
+msgstr ""
+
+msgid "No level"
+msgstr ""
+
+msgid "Off"
+msgstr ""
+
+msgid "Open a ticket"
+msgstr ""
+
+msgid "Open in GLPI dashboard"
+msgstr ""
+
+msgid "Other e-mail addresses (one per line)"
+msgstr ""
+
+msgid "Over the allowance"
+msgstr ""
+
+msgid "Overage"
+msgstr ""
+
+msgid "Previous month"
+msgstr ""
+
+msgid "Previous year"
+msgstr ""
+
+msgid "Private"
+msgstr ""
+
+msgid "Read"
+msgstr ""
+
+msgid "Read balance"
+msgstr ""
+
+msgid "Requester"
+msgstr ""
+
+msgid "Reserve"
+msgstr ""
+
+msgid "Reserve: ticket title prefix"
+msgstr ""
+
+msgid "Same value for the 12 months"
+msgstr ""
+
+msgid "Search ticket or title"
+msgstr ""
+
+msgid "See all"
+msgstr ""
+
+msgid "See task descriptions"
+msgstr ""
+
+msgid "See tasks"
+msgstr ""
+
+msgid "Send e-mail"
+msgstr ""
+
+msgid "Sent once a month, when the free balance (allowance minus used hours and reserve) reaches the limit. If the balance goes back above the limit, the next crossing alerts again."
+msgstr ""
+
+msgid "Show all (%d)"
+msgstr ""
+
+msgid "Showing %1$d of %2$d tasks"
+msgstr ""
+
+msgid "Showing the %1$d most recent of %2$d."
+msgstr ""
+
+msgid "TOTAL"
+msgstr ""
+
+msgid "Table"
+msgstr ""
+
+msgid "Task date"
+msgstr ""
+
+msgid "Task details"
+msgstr ""
+
+msgid "Tasks"
+msgstr ""
+
+msgid "The hour bank balance reached %1$s used hours and the alert is set to warn when the free balance is %2$s."
+msgstr ""
+
+msgid "The hour bank card could not be loaded."
+msgstr ""
+
+msgid "Ticket"
+msgstr ""
+
+msgid "Ticket category"
+msgstr ""
+
+msgid "Ticket title starts with"
+msgstr ""
+
+msgid "Tickets"
+msgstr ""
+
+msgid "Time zone (GLPI setting)"
+msgstr ""
+
+msgid "Title"
+msgstr ""
+
+msgid "Total"
+msgstr ""
+
+msgid "Total shown"
+msgstr ""
+
+msgid "Type the same value for the whole year or a different value in each month. Each month uses its own allowance in the balance, the colors and the alert."
+msgstr ""
+
+msgid "Used"
+msgstr ""
+
+msgid "Used by the daily reserve. They come from the GLPI calendar (working week days minus holidays) plus the extra working days of this contract."
+msgstr ""
+
+msgid "Used hours"
+msgstr ""
+
+msgid "Users"
+msgstr ""
+
+msgid "Within the allowance"
+msgstr ""
+
+msgid "Working days"
+msgstr ""
+
+msgid "Working days in %s"
+msgstr ""
+
+msgid "You do not have the right to see the hour bank."
+msgstr ""
+
+msgid "You do not have the right to see the tasks of the hour bank."
+msgstr ""
+
+msgid "balance back above the limit, alert armed again"
+msgstr ""
+
+msgid "filtered"
+msgstr ""
+
+msgid "lighter"
+msgstr ""
+
+msgid "of %s allowance"
+msgstr ""
+
+msgid "used + reserve"
+msgstr ""
+
+msgid "task"
+msgid_plural "tasks"
+msgstr[0] ""
+msgstr[1] ""
+
+msgid "ticket"
+msgid_plural "tickets"
+msgstr[0] ""
+msgstr[1] ""
