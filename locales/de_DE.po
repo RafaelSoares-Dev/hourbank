@@ -473,3 +473,51 @@ msgstr "Das Stundenkonto hat %1$s genutzte Stunden erreicht; die Warnung ist so 
 
 msgid "Hour bank alert - %1$s - %2$s"
 msgstr "Warnung Stundenkonto - %1$s - %2$s"
+
+msgid "Hour bank: alert limit reached"
+msgstr "Stundenkonto: Warngrenze erreicht"
+
+msgid "Recipients chosen on the contract (hour bank)"
+msgstr "Im Vertrag gewählte Empfänger (Stundenkonto)"
+
+msgid "Message"
+msgstr "Nachricht"
+
+msgid "e-mail sent to the GLPI queue"
+msgstr "E-Mail in die GLPI-Warteschlange gestellt"
+
+msgid "e-mail not sent (GLPI notifications are off)"
+msgstr "E-Mail nicht gesendet (GLPI-Benachrichtigungen aus)"
+
+msgid "ticket %d opened"
+msgstr "Ticket %d geöffnet"
+
+msgid "the alert ticket could not be opened"
+msgstr "das Warnticket konnte nicht geöffnet werden"
+
+msgid "%1$s: limit reached, %2$s"
+msgstr "%1$s: Grenze erreicht, %2$s"
+
+msgid "Alert of this month"
+msgstr "Warnung dieses Monats"
+
+msgid "e-mail"
+msgstr "E-Mail"
+
+msgid "Sent by the GLPI notifications (they must be enabled). Text in"
+msgstr "Versand über die GLPI-Benachrichtigungen (müssen aktiviert sein). Text unter"
+
+msgid "Setup > Notifications"
+msgstr "Einrichtung > Benachrichtigungen"
+
+msgid "Recurring: GLPI never counts it, because the end (day/month) is before the start. Set the end equal to the start."
+msgstr "Wiederkehrend: GLPI zählt diesen Feiertag nie, weil das Ende (Tag/Monat) vor dem Beginn liegt. Setzen Sie das Ende gleich dem Beginn."
+
+msgid "It covers %d days off in a row. For a one-day holiday, set the end equal to the start."
+msgstr "Umfasst %d freie Tage am Stück. Für einen eintägigen Feiertag setzen Sie das Ende gleich dem Beginn."
+
+msgid "Holidays of this calendar that GLPI does not count as expected"
+msgstr "Feiertage dieses Kalenders, die GLPI nicht wie erwartet zählt"
+
+msgid "The \"Hour bank\" dashboard is removed by uninstalling the plugin. To remove a card, use the edit mode of the dashboard."
+msgstr "Das Dashboard \"Stundenkonto\" wird beim Deinstallieren des Plugins entfernt. Um eine Karte zu entfernen, nutzen Sie den Bearbeitungsmodus des Dashboards."

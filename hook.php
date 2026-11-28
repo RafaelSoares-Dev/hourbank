@@ -10,6 +10,7 @@ use GlpiPlugin\Hourbank\Alert;
 use GlpiPlugin\Hourbank\Allowance;
 use GlpiPlugin\Hourbank\Config;
 use GlpiPlugin\Hourbank\Dashboard;
+use GlpiPlugin\Hourbank\NotificationTargetConfig;
 
 function plugin_hourbank_install(): bool
 {
@@ -95,7 +96,12 @@ function plugin_hourbank_install(): bool
             KEY `tickets_id` (`tickets_id`)
         ) ENGINE=InnoDB DEFAULT CHARSET={$charset} COLLATE={$collation} ROW_FORMAT=DYNAMIC");
     }
+    $migration = new Migration(PLUGIN_HOURBANK_VERSION);
+    $migration->addField(Alert::TABLE, 'is_mailed', 'bool', ['after' => 'is_alerted']);
+    $migration->executeMigration();
     Alert::install();
+    // 0.23.0: e-mail of the limit alert (GLPI notification + template, created once)
+    NotificationTargetConfig::install();
 
     // Profile right: new right, full access for profiles that can update the GLPI setup.
     $right = Config::$rightname;
@@ -130,6 +136,7 @@ function plugin_hourbank_uninstall(): bool
     // our cards leave every dashboard first, so GLPI never shows a card of a removed plugin
     Dashboard::uninstall();
     Alert::uninstall();
+    NotificationTargetConfig::uninstall();
 
     foreach ([Config::getTable(), Allowance::TABLE, Alert::TABLE, 'glpi_plugin_hourbank_workdays'] as $table) {
         if ($DB->tableExists($table)) {

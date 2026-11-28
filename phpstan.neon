@@ -17,5 +17,5 @@ parameters:
         - ../../vendor/autoload.php
     treatPhpDocTypesAsCertain: false
     excludePaths:
-        # GLPI 12 variant of the properties trait (analysis runs against GLPI 11)
-        - compat/glpi12-properties.php
+        # GLPI 12 variant of the trait (analysis runs against GLPI 11)
+        - compat/typed-configbase.php

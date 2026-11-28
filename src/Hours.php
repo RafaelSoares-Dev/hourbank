@@ -215,6 +215,53 @@ final class Hours
         ];
     }
 
+    /**
+     * Holidays of a GLPI calendar that GLPI will not count as expected (common typing
+     * mistakes): a recurring holiday whose end (day/month) is before its start never
+     * counts, because GLPI compares only day and month; a one-time holiday longer than
+     * 31 days turns a whole period into days off.
+     *
+     * @return list<array{id: int, name: string, begin: string, end: string, problem: string}>
+     */
+    public static function holidayWarnings(int $calendars_id): array
+    {
+        global $DB;
+        if ($calendars_id <= 0) {
+            return [];
+        }
+        $warnings = [];
+        $rows = $DB->request([
+            'SELECT'     => ['h.id', 'h.name', 'h.begin_date', 'h.end_date', 'h.is_perpetual'],
+            'FROM'       => 'glpi_holidays AS h',
+            'INNER JOIN' => ['glpi_calendars_holidays AS ch' => ['ON' => ['ch' => 'holidays_id', 'h' => 'id']]],
+            'WHERE'      => ['ch.calendars_id' => $calendars_id],
+            'ORDER'      => 'h.begin_date',
+        ]);
+        foreach ($rows as $h) {
+            if (empty($h['begin_date']) || empty($h['end_date'])) {
+                continue;
+            }
+            $begin = new DateTimeImmutable((string) $h['begin_date']);
+            $end = new DateTimeImmutable((string) $h['end_date']);
+            $problem = '';
+            if ((int) $h['is_perpetual'] === 1 && $end->format('m-d') < $begin->format('m-d')) {
+                $problem = __('Recurring: GLPI never counts it, because the end (day/month) is before the start. Set the end equal to the start.', 'hourbank');
+            } elseif ((int) $h['is_perpetual'] !== 1 && $begin->diff($end)->days > 31) {
+                $problem = sprintf(__('It covers %d days off in a row. For a one-day holiday, set the end equal to the start.', 'hourbank'), $begin->diff($end)->days + 1);
+            }
+            if ($problem !== '') {
+                $warnings[] = [
+                    'id'      => (int) $h['id'],
+                    'name'    => (string) $h['name'],
+                    'begin'   => \Html::convDate($begin->format('Y-m-d')),
+                    'end'     => \Html::convDate($end->format('Y-m-d')),
+                    'problem' => $problem,
+                ];
+            }
+        }
+        return $warnings;
+    }
+
     /** Summary of one month. */
     public static function month(Config $config, string $month, ?DateTimeImmutable $now = null): array
     {

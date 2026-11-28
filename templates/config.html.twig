@@ -85,6 +85,16 @@
               {% if workdays.calendar is null %}({{ __('Monday to Friday', 'hourbank') }}){% endif %}
               {{ hb.help(__('For checking only. To change it, add the missing holidays to the calendar or adjust its working days.', 'hourbank')) }}
             </div>
+            {% if workdays.warnings is not empty %}
+              <div class="alert alert-warning d-block small mt-2 mb-0 p-2" data-hb-holiday-warnings>
+                <div class="fw-bold mb-1"><i class="ti ti-alert-triangle me-1"></i>{{ __('Holidays of this calendar that GLPI does not count as expected', 'hourbank') }}</div>
+                <ul class="mb-0 ps-3">
+                  {% for h in workdays.warnings %}
+                    <li><a href="{{ workdays.holiday_url }}?id={{ h.id }}">{{ h.name }}</a> ({{ h.begin }} – {{ h.end }}): {{ h.problem }}</li>
+                  {% endfor %}
+                </ul>
+              </div>
+            {% endif %}
           {% endset %}
           {{ fields.htmlField('', cal_html, __('Calendar', 'hourbank')) }}
           {{ fields.htmlField('', workdays.picker, __('Extra working days', 'hourbank'), {'helper': __('Days the calendar does not count but the team works for this contract (e.g. a worked Saturday or an emergency weekend). Days off go to the calendar as holidays.', 'hourbank')}) }}
@@ -113,8 +123,10 @@
         <p class="small text-muted mb-2"><i class="ti ti-info-circle me-1"></i>{{ __('Applies only to the current month: past and future months never send an alert.', 'hourbank') }}
           {{ __('Checked every hour by the GLPI automatic action', 'hourbank') }} <a href="{{ cron_url }}">hourbankAlert</a>.</p>
         {% if alert_state %}
-          <p class="small mb-2"><i class="ti ti-ticket me-1"></i>{{ __('Alert of this month: ticket', 'hourbank') }}
-            <a href="{{ alert_state.url }}">#{{ alert_state.ticket }}</a> ({{ alert_state.date }}){% if not alert_state.active %} · {{ __('balance back above the limit, alert armed again', 'hourbank') }}{% endif %}</p>
+          <p class="small mb-2"><i class="ti ti-bell-ringing me-1"></i>{{ __('Alert of this month', 'hourbank') }} ({{ alert_state.date }}):
+            {% if alert_state.mailed %}{{ __('e-mail', 'hourbank') }}{% endif %}
+            {% if alert_state.ticket > 0 %}{{ alert_state.mailed ? '·' : '' }} {{ __('ticket', 'hourbank') }} <a href="{{ alert_state.url }}">#{{ alert_state.ticket }}</a>{% endif %}
+            {% if not alert_state.active %} · {{ __('balance back above the limit, alert armed again', 'hourbank') }}{% endif %}</p>
         {% endif %}
         <div class="row">
           {{ fields.textField('alert_threshold_hours', hm.alert, __('Alert when free balance is at or below (hours)', 'hourbank'), ro|merge(hhmm)) }}
@@ -127,6 +139,8 @@
               <div class="card-body">
                 <div class="text-muted small d-none" data-hb-off="hb-alert-email">{{ __('Off', 'hourbank') }}</div>
                 <div class="row" id="hb-alert-email">
+                <p class="small text-muted col-12">{{ __('Sent by the GLPI notifications (they must be enabled). Text in', 'hourbank') }}
+                  <a href="{{ notifications_url }}">{{ __('Setup > Notifications', 'hourbank') }}</a>: "{{ __('Hour bank: alert limit reached', 'hourbank') }}".</p>
                 {{ fields.dropdownField('User', 'alert_users', alert.users, __('Users', 'hourbank'), stacked|merge({'multiple': true, 'values': alert.users, 'right': 'all', 'entity': contract.fields.entities_id, 'entity_sons': true})) }}
                 {{ fields.dropdownField('Group', 'alert_groups', alert.groups, __('Groups', 'hourbank'), stacked|merge({'multiple': true, 'values': alert.groups})) }}
                 {{ fields.textareaField('alert_emails', alert.emails, __('Other e-mail addresses (one per line)', 'hourbank'), stacked|merge({'rows': 3})) }}

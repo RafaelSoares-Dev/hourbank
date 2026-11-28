@@ -6,7 +6,6 @@
 
 namespace GlpiPlugin\Hourbank;
 
-use CommonDBTM;
 use CommonGLPI;
 use Contract;
 use Glpi\Application\View\TemplateRenderer;
@@ -15,15 +14,33 @@ use Session;
 /**
  * Hour bank settings of one GLPI contract (tab "Hour bank" on the contract).
  */
-class Config extends CommonDBTM
+class Config extends ConfigBase
 {
-    use HourbankProperties;
+    public function __construct()
+    {
+        parent::__construct();
+        // set here, not declared: $dohistory is typed in GLPI 12 and not in GLPI 11
+        $this->dohistory = true;
+    }
 
     /** See the list of tasks (ticket, title, date, level, hours). */
     public const RIGHT_TASKS = 256;
 
     /** See the description of the tasks (private ones also need the GLPI right to see private tasks). */
     public const RIGHT_DESCRIPTIONS = 512;
+
+    /** Right of the active profile, read from the database, into the session (and menu rebuilt). */
+    public static function loadSessionRight(): void
+    {
+        global $DB;
+        $row = $DB->request([
+            'SELECT' => 'rights',
+            'FROM'   => 'glpi_profilerights',
+            'WHERE'  => ['profiles_id' => (int) $_SESSION['glpiactiveprofile']['id'], 'name' => static::$rightname],
+        ])->current();
+        $_SESSION['glpiactiveprofile'][static::$rightname] = (int) ($row['rights'] ?? 0);
+        unset($_SESSION['glpimenu']);
+    }
 
     public static function getTypeName($nb = 0)
     {
@@ -143,6 +160,8 @@ class Config extends CommonDBTM
                 'calendar'     => $wd['calendar'],
                 'calendar_url' => $wd['calendars_id'] > 0 ? \Calendar::getFormURLWithID($wd['calendars_id']) : null,
                 'extra'        => $wd['extra'],
+                'warnings'     => Hours::holidayWarnings($wd['calendars_id']),
+                'holiday_url'  => \Holiday::getFormURL(),
                 'calendar_dropdown' => \Calendar::dropdown([
                     'name'     => 'calendars_id',
                     'value'    => (int) $fields['calendars_id'],
@@ -161,9 +180,16 @@ class Config extends CommonDBTM
             ],
             'cfg'      => $fields,
             // alert of the current month: ticket already opened?
-            'alert_state' => ($s = Alert::state((int) $fields['id'], $month->format('Y-m'))) && (int) $s['tickets_id'] > 0
-                ? ['ticket' => (int) $s['tickets_id'], 'url' => \Ticket::getFormURLWithID((int) $s['tickets_id']), 'date' => \Html::convDateTime($s['date_alert']), 'active' => (int) $s['is_alerted'] === 1]
+            'alert_state' => ($s = Alert::state((int) $fields['id'], $month->format('Y-m'))) && $s['date_alert'] !== null
+                ? [
+                    'ticket' => (int) $s['tickets_id'],
+                    'url'    => (int) $s['tickets_id'] > 0 ? \Ticket::getFormURLWithID((int) $s['tickets_id']) : '',
+                    'mailed' => (int) ($s['is_mailed'] ?? 0) === 1,
+                    'date'   => \Html::convDateTime($s['date_alert']),
+                    'active' => (int) $s['is_alerted'] === 1,
+                ]
                 : null,
+            'notifications_url' => \Notification::getSearchURL(),
             'cron_url' => \CronTask::getSearchURL() . '?criteria[0][field]=1&criteria[0][searchtype]=contains&criteria[0][value]=' . Alert::CRON,
             'allowance' => [
                 'grid' => Allowance::grid($probe, (int) $month->format('Y')),
@@ -286,9 +312,12 @@ class Config extends CommonDBTM
         return $input;
     }
 
-    /** "190:00", "7:30" or "190" (hours) to minutes; null if invalid. */
+    /** "190:00", "7:30" or "190" (hours) to minutes; empty = 0; null if invalid. */
     public static function parseHours(string $value): ?int
     {
+        if (trim($value) === '') {
+            return 0; // an empty field means zero (e.g. no daily reserve)
+        }
         if (!preg_match('/^\s*(\d{1,6})(?::([0-5]\d))?\s*$/', $value, $m)) {
             return null;
         }

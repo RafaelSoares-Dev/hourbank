@@ -55,6 +55,15 @@ final class Dashboard
     ];
     private const TYPES = ['meter' => 'hourbankMeter', 'history' => 'hourbankHistory', 'categories' => 'hourbankBars', 'levels' => 'hourbankBars', 'tasks' => 'hourbankTasks'];
 
+    /** Background color GLPI stores for a card (our cards keep their own look). */
+    private const COLOR = '#FAFAFA';
+
+    /** @return array{widgettype: string, color: string} options of one of our cards, as GLPI saves them */
+    private static function cardOptions(string $kind): array
+    {
+        return ['widgettype' => self::TYPES[$kind] ?? 'hourbankKpi', 'color' => self::COLOR];
+    }
+
     /** The "Hour bank" dashboard exists and the user may see it. */
     public static function canOpen(): bool
     {
@@ -279,7 +288,13 @@ final class Dashboard
     public static function render(array $p = []): string
     {
         try {
-            $html = TemplateRenderer::getInstance()->render('@hourbank/dashboard.html.twig', ['p' => $p]);
+            // background color chosen in "Edit card" (the default one keeps the GLPI card look)
+            $color = strtoupper((string) ($p['color'] ?? ''));
+            $style = null;
+            if (preg_match('/^#[0-9A-F]{6}$/', $color) && !in_array($color, [self::COLOR, '#FFFFFF'], true)) {
+                $style = ['bg' => $color, 'fg' => \Toolbox::getFgColor($color, 100)];
+            }
+            $html = TemplateRenderer::getInstance()->render('@hourbank/dashboard.html.twig', ['p' => $p, 'custom' => $style]);
             // GLPI reloads the cards whose ".card" has the class "filter-<id>" when that filter changes
             $classes = implode(' ', array_map(static fn($f) => 'filter-' . preg_replace('/[^a-z_]/', '', (string) $f), (array) ($p['filters'] ?? [])));
             return $classes === '' ? $html : (string) preg_replace('/class="card(?=[\s"])/', 'class="card ' . $classes, $html, 1);
@@ -300,6 +315,13 @@ final class Dashboard
         $table = 'glpi_dashboards_dashboards';
         if (!$DB->tableExists($table)) {
             return;
+        }
+        // 0.24.1: our cards created before had no "color" option: the GLPI "Edit card" form needs it
+        foreach ($DB->request(['FROM' => 'glpi_dashboards_items', 'WHERE' => ['card_id' => ['LIKE', self::PREFIX . '%']]]) as $row) {
+            $options = json_decode((string) $row['card_options'], true);
+            if (is_array($options) && !isset($options['color'])) {
+                $DB->update('glpi_dashboards_items', ['card_options' => json_encode($options + ['color' => self::COLOR])], ['id' => $row['id']]);
+            }
         }
         $found = $DB->request(['SELECT' => 'id', 'FROM' => $table, 'WHERE' => ['key' => self::KEY]])->current();
         if ($found) {
@@ -409,11 +431,27 @@ final class Dashboard
             'gridstack_id'             => $card . '_' . bin2hex(random_bytes(8)),
             'card_id'                  => $card,
             'x' => $x, 'y' => $y, 'width' => $w, 'height' => $h,
-            'card_options'             => json_encode(['widgettype' => self::TYPES[$kind] ?? 'hourbankKpi']),
+            'card_options'             => json_encode(self::cardOptions($kind)),
         ]);
     }
 
     /** Removes our cards from every dashboard and the dashboard we created. */
+    /**
+     * The "Hour bank" dashboard cannot be deleted from the GLPI toolbar (its trash button is
+     * also hidden by js/hourbank.js): it goes away when the plugin is uninstalled.
+     */
+    public static function preventDelete($item): void
+    {
+        if ($item instanceof \CommonDBTM && ($item->fields['key'] ?? null) === self::KEY) {
+            $item->input = false;
+            Session::addMessageAfterRedirect(
+                htmlescape(__('The "Hour bank" dashboard is removed by uninstalling the plugin. To remove a card, use the edit mode of the dashboard.', 'hourbank')),
+                false,
+                ERROR,
+            );
+        }
+    }
+
     public static function uninstall(): void
     {
         global $DB;

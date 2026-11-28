@@ -473,3 +473,51 @@ msgstr "Il saldo della banca ha raggiunto %1$s ore usate e l'avviso è impostato
 
 msgid "Hour bank alert - %1$s - %2$s"
 msgstr "Avviso Banca ore - %1$s - %2$s"
+
+msgid "Hour bank: alert limit reached"
+msgstr "Banca ore: limite di avviso raggiunto"
+
+msgid "Recipients chosen on the contract (hour bank)"
+msgstr "Destinatari scelti sul contratto (banca ore)"
+
+msgid "Message"
+msgstr "Messaggio"
+
+msgid "e-mail sent to the GLPI queue"
+msgstr "e-mail inviata alla coda di GLPI"
+
+msgid "e-mail not sent (GLPI notifications are off)"
+msgstr "e-mail non inviata (notifiche GLPI disattivate)"
+
+msgid "ticket %d opened"
+msgstr "ticket %d aperto"
+
+msgid "the alert ticket could not be opened"
+msgstr "impossibile aprire il ticket di avviso"
+
+msgid "%1$s: limit reached, %2$s"
+msgstr "%1$s: limite raggiunto, %2$s"
+
+msgid "Alert of this month"
+msgstr "Avviso di questo mese"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "Sent by the GLPI notifications (they must be enabled). Text in"
+msgstr "Inviato dalle notifiche di GLPI (devono essere attive). Testo in"
+
+msgid "Setup > Notifications"
+msgstr "Configurazione > Notifiche"
+
+msgid "Recurring: GLPI never counts it, because the end (day/month) is before the start. Set the end equal to the start."
+msgstr "Ricorrente: GLPI non conta mai questa festività, perché la fine (giorno/mese) è prima dell'inizio. Imposta la fine uguale all'inizio."
+
+msgid "It covers %d days off in a row. For a one-day holiday, set the end equal to the start."
+msgstr "Copre %d giorni liberi di fila. Per una festività di un giorno, imposta la fine uguale all'inizio."
+
+msgid "Holidays of this calendar that GLPI does not count as expected"
+msgstr "Festività di questo calendario che GLPI non conta come previsto"
+
+msgid "The \"Hour bank\" dashboard is removed by uninstalling the plugin. To remove a card, use the edit mode of the dashboard."
+msgstr "La dashboard \"Banca ore\" viene rimossa disinstallando il plugin. Per togliere una scheda, usare la modalità di modifica della dashboard."

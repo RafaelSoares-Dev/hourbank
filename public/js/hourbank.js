@@ -38,3 +38,34 @@
     document.addEventListener('input', handler);
     document.addEventListener('change', handler);
 })();
+
+/**
+ * The "Hour bank" dashboard is removed only by uninstalling the plugin (the server refuses it too):
+ * its "Delete this dashboard" button is hidden while it is the current dashboard.
+ */
+(function () {
+    if (window.hourbankNoDelete) {
+        return;
+    }
+    window.hourbankNoDelete = true;
+
+    var sync = function () {
+        document.querySelectorAll('.dashboard').forEach(function (dash) {
+            var select = dash.querySelector('.dashboard_select');
+            var ours = select ? select.value === 'plugin-hourbank' : document.querySelector('[data-hb-report]') !== null;
+            dash.querySelectorAll('.delete-dashboard').forEach(function (btn) {
+                btn.classList.toggle('d-none', ours);
+            });
+        });
+    };
+    document.addEventListener('DOMContentLoaded', sync);
+    document.addEventListener('change', function (e) {
+        if (e.target.matches && e.target.matches('.dashboard_select')) {
+            setTimeout(sync, 0);
+        }
+    });
+    if (window.jQuery) {
+        window.jQuery(document).ajaxComplete(sync);
+    }
+    sync();
+})();

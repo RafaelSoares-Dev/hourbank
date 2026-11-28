@@ -9,6 +9,7 @@ namespace GlpiPlugin\Hourbank;
 use CommonGLPI;
 use CronTask;
 use DateTimeImmutable;
+use NotificationEvent;
 use Throwable;
 use Ticket;
 use Toolbox;
@@ -121,20 +122,49 @@ class Alert extends CommonGLPI
             }
             return null;
         }
-        if (($state && (int) $state['is_alerted'] === 1) || empty($config->fields['alert_by_ticket'])) {
+        $by_email = !empty($config->fields['alert_by_email']);
+        $by_ticket = !empty($config->fields['alert_by_ticket']);
+        if (($state && (int) $state['is_alerted'] === 1) || (!$by_email && !$by_ticket)) {
             return null;
         }
 
-        $tickets_id = self::openTicket($config, $contract, $summary, $limit);
-        if ($tickets_id <= 0) {
-            return sprintf(__('%s: the alert ticket could not be opened', 'hourbank'), $contract->fields['name']);
+        $done = [];
+        $mailed = false;
+        if ($by_email) {
+            // GLPI notification: queued and sent by GLPI (Setup > Notifications)
+            $mailed = NotificationEvent::raiseEvent(NotificationTargetConfig::EVENT, $config, [
+                'entities_id' => (int) $contract->fields['entities_id'],
+                'summary'     => $summary,
+                'limit'       => $limit,
+                'contract'    => (string) $contract->fields['name'],
+                'url'         => self::reportUrl($config, $summary['month']),
+            ]);
+            $done[] = $mailed ? __('e-mail sent to the GLPI queue', 'hourbank') : __('e-mail not sent (GLPI notifications are off)', 'hourbank');
+        }
+        $tickets_id = 0;
+        if ($by_ticket) {
+            $tickets_id = self::openTicket($config, $contract, $summary, $limit);
+            $done[] = $tickets_id > 0
+                ? sprintf(__('ticket %d opened', 'hourbank'), $tickets_id)
+                : __('the alert ticket could not be opened', 'hourbank');
+        }
+        $message = sprintf(__('%1$s: limit reached, %2$s', 'hourbank'), $contract->fields['name'], implode(', ', $done));
+        if (!$mailed && $tickets_id <= 0) {
+            return $message; // nothing done: tried again at the next run
         }
         $DB->updateOrInsert(self::TABLE, [
             'is_alerted' => 1,
+            'is_mailed'  => (int) $mailed,
             'tickets_id' => $tickets_id,
             'date_alert' => $_SESSION['glpi_currenttime'] ?? date('Y-m-d H:i:s'),
         ], $where);
-        return sprintf(__('%1$s: limit reached, ticket %2$d opened', 'hourbank'), $contract->fields['name'], $tickets_id);
+        return $message;
+    }
+
+    public static function reportUrl(Config $config, string $month): string
+    {
+        global $CFG_GLPI;
+        return $CFG_GLPI['url_base'] . '/plugins/hourbank/front/report.php?config=' . $config->getID() . '&month=' . $month;
     }
 
     private static function openTicket(Config $config, \Contract $contract, array $s, int $limit): int
@@ -156,7 +186,7 @@ class Alert extends CommonGLPI
         foreach ($rows as $k => $v) {
             $table .= '<tr><th style="text-align:left;padding:2px 12px 2px 0">' . htmlescape((string) $k) . '</th><td style="padding:2px 0">' . htmlescape((string) $v) . '</td></tr>';
         }
-        $report = $CFG_GLPI['url_base'] . '/plugins/hourbank/front/report.php?config=' . $config->getID() . '&month=' . $s['month'];
+        $report = self::reportUrl($config, $s['month']);
         $content = '<p>' . htmlescape(sprintf(
             __('The hour bank balance reached %1$s used hours and the alert is set to warn when the free balance is %2$s.', 'hourbank'),
             $hm($s['used_seconds']),

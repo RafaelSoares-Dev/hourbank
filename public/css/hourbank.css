@@ -28,4 +28,47 @@ a.hb-col:hover .hb-bar { filter: brightness(.9); }
 .hb-track { height: 6px; border-radius: 4px; background: var(--tblr-bg-surface-secondary, #f1f3f5); overflow: hidden; }
 .hb-track > div { height: 100%; border-radius: 4px; }
 .hb-dash .card { margin: 0; }
+/* dashboard cards: visible edge on any page background; background chosen in "Edit card" */
+.hb-dash > .card { border: 1px solid var(--tblr-border-color, #e6e7e9); }
+.hb-dash.hb-custom > .card { background-color: var(--hb-bg); color: var(--hb-fg); }
+.hb-dash.hb-custom .text-muted,
+.hb-dash.hb-custom .card-title,
+.hb-dash.hb-custom .text-body,
+.hb-dash.hb-custom .card-header { color: var(--hb-fg) !important; border-color: rgba(0, 0, 0, .1); }
+.hb-dash.hb-custom .text-muted { opacity: .8; }
 .hb-dash .hb-chart { height: auto; min-height: 120px; }
+/* GLPI night mode of the dashboard (moon button of the toolbar): dark cards, light text */
+.dashboard.theme-dark .hb-dash,
+.theme-dark .dashboard .hb-dash {
+    --tblr-bg-surface: #1e293b;
+    --tblr-bg-surface-secondary: #334155;
+    --tblr-body-color: #e2e8f0;
+    --tblr-border-color: #334155;
+    --tblr-secondary: #94a3b8;
+    --tblr-muted: #94a3b8;
+    color: #e2e8f0;
+}
+.dashboard.theme-dark .hb-dash:not(.hb-custom) > .card,
+.theme-dark .dashboard .hb-dash:not(.hb-custom) > .card { background-color: #1e293b !important; color: #e2e8f0; }
+.dashboard.theme-dark .hb-dash > .card:not([class*="border-green"]):not([class*="border-yellow"]):not([class*="border-red"]),
+.theme-dark .dashboard .hb-dash > .card:not([class*="border-green"]):not([class*="border-yellow"]):not([class*="border-red"]) { border-color: #334155; }
+.dashboard.theme-dark .hb-dash:not(.hb-custom) .text-muted,
+.theme-dark .dashboard .hb-dash:not(.hb-custom) .text-muted { color: #94a3b8 !important; }
+.dashboard.theme-dark .hb-dash:not(.hb-custom) .text-body,
+.dashboard.theme-dark .hb-dash:not(.hb-custom) .card-title,
+.dashboard.theme-dark .hb-dash:not(.hb-custom) .text-reset,
+.theme-dark .dashboard .hb-dash:not(.hb-custom) .text-body,
+.theme-dark .dashboard .hb-dash:not(.hb-custom) .card-title,
+.theme-dark .dashboard .hb-dash:not(.hb-custom) .text-reset { color: #e2e8f0 !important; }
+.dashboard.theme-dark .hb-dash .card-header,
+.dashboard.theme-dark .hb-dash .border-top,
+.theme-dark .dashboard .hb-dash .card-header,
+.theme-dark .dashboard .hb-dash .border-top { border-color: #334155 !important; }
+.dashboard.theme-dark .hb-dash .table,
+.theme-dark .dashboard .hb-dash .table { --tblr-table-bg: transparent; --tblr-table-color: #e2e8f0; color: #e2e8f0; border-color: #334155; }
+.dashboard.theme-dark .hb-dash .table > :not(caption) > * > *,
+.theme-dark .dashboard .hb-dash .table > :not(caption) > * > * { background-color: transparent; color: inherit; border-color: #334155; }
+.dashboard.theme-dark .hb-dash .form-control,
+.dashboard.theme-dark .hb-dash .form-select,
+.theme-dark .dashboard .hb-dash .form-control,
+.theme-dark .dashboard .hb-dash .form-select { background-color: #0f172a; color: #e2e8f0; border-color: #334155; }

@@ -160,9 +160,9 @@
                 {% for c in ch.cols %}
                   <a class="hb-col" href="?config={{ selected }}&month={{ c.month }}"
                      data-bs-toggle="tooltip" data-bs-html="true"
-                     data-bs-title="<strong>{{ c.long }}</strong><br>{{ __('Used hours', 'hourbank') }}: {{ u.hm(c.used_seconds) }}<br>{{ __('Allowance', 'hourbank') }}: {{ u.hm(c.allowance_seconds) }}{% if c.reserve %}<br>{{ __('Reserve', 'hourbank') }}: {{ u.hm(c.reserve.seconds) }}{% endif %}<br>{{ c.over ? __('Overage', 'hourbank') : __('Free balance', 'hourbank') }}: {{ u.hm(c.balance_seconds|abs) }}">
+                     data-bs-title="<strong>{{ c.long }}</strong><br>{{ __('Used hours', 'hourbank') }}: {{ u.hm(c.used_seconds) }}<br>{{ __('Allowance', 'hourbank') }}: {{ u.hm(c.allowance_seconds) }}{% if c.reserve %}<br>{{ __('Reserve', 'hourbank') }}: {{ u.hm(c.reserve.seconds) }}<br>{{ __('Committed', 'hourbank') }}: {{ u.hm(c.committed_seconds) }}{% endif %}<br>{{ c.over ? __('Overage', 'hourbank') : __('Free balance', 'hourbank') }}: {{ u.hm(c.balance_seconds|abs) }}">
                     {% if ch.steps and c.line is not null %}<span class="hb-cap" style="bottom: {{ c.line }}%"></span>{% endif %}
-                    {% if c.selected and c.used_seconds > 0 %}<span class="hb-val">{{ u.hm(c.used_seconds) }}</span>{% endif %}
+                    {# value of the bar = committed (used + reserve): the whole height of the column #}{% if c.selected and c.committed_seconds > 0 %}<span class="hb-val" title="{{ __('Committed', 'hourbank') }}">{{ u.hm(c.committed_seconds) }}</span>{% endif %}
                     {% if c.rheight > 0 %}<span class="hb-bar bg-{{ c.color }} hb-soft hb-top" style="height: {{ c.rheight }}%"></span>{% endif %}
                     <span class="hb-bar bg-{{ c.color }} {{ c.selected ? '' : 'hb-dim' }} {{ c.rheight > 0 ? 'hb-under' : '' }}" style="height: {{ c.used_seconds > 0 ? max(c.height, 1) : 0 }}%"></span>
                   </a>

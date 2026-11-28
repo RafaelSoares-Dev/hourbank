@@ -485,3 +485,51 @@ msgstr "O saldo do banco atingiu %1$s horas usadas e o aviso está configurado p
 
 msgid "Hour bank alert - %1$s - %2$s"
 msgstr "Aviso Banco de horas - %1$s - %2$s"
+
+msgid "Hour bank: alert limit reached"
+msgstr "Banco de horas: limite de aviso atingido"
+
+msgid "Recipients chosen on the contract (hour bank)"
+msgstr "Destinatários escolhidos no contrato (banco de horas)"
+
+msgid "Message"
+msgstr "Mensagem"
+
+msgid "e-mail sent to the GLPI queue"
+msgstr "e-mail enviado à fila do GLPI"
+
+msgid "e-mail not sent (GLPI notifications are off)"
+msgstr "e-mail não enviado (notificações do GLPI desligadas)"
+
+msgid "ticket %d opened"
+msgstr "chamado %d aberto"
+
+msgid "the alert ticket could not be opened"
+msgstr "não foi possível abrir o chamado do aviso"
+
+msgid "%1$s: limit reached, %2$s"
+msgstr "%1$s: limite atingido, %2$s"
+
+msgid "Alert of this month"
+msgstr "Aviso deste mês"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "Sent by the GLPI notifications (they must be enabled). Text in"
+msgstr "Enviado pelas notificações do GLPI (precisam estar ativadas). Texto em"
+
+msgid "Setup > Notifications"
+msgstr "Configurar > Notificações"
+
+msgid "Recurring: GLPI never counts it, because the end (day/month) is before the start. Set the end equal to the start."
+msgstr "Recorrente: o GLPI nunca conta este feriado, porque o fim (dia/mês) vem antes do início. Coloque o fim igual ao início."
+
+msgid "It covers %d days off in a row. For a one-day holiday, set the end equal to the start."
+msgstr "Cobre %d dias de folga seguidos. Para um feriado de um dia, coloque o fim igual ao início."
+
+msgid "Holidays of this calendar that GLPI does not count as expected"
+msgstr "Feriados deste calendário que o GLPI não conta como esperado"
+
+msgid "The \"Hour bank\" dashboard is removed by uninstalling the plugin. To remove a card, use the edit mode of the dashboard."
+msgstr "O painel \"Banco de horas\" é removido ao desinstalar o plugin. Para tirar um card, use o modo de edição do painel."

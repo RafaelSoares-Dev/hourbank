@@ -473,3 +473,51 @@ msgstr "Le solde de la banque a atteint %1$s heures utilisées et l'alerte est c
 
 msgid "Hour bank alert - %1$s - %2$s"
 msgstr "Alerte Banque d'heures - %1$s - %2$s"
+
+msgid "Hour bank: alert limit reached"
+msgstr "Banque d'heures : limite d'alerte atteinte"
+
+msgid "Recipients chosen on the contract (hour bank)"
+msgstr "Destinataires choisis sur le contrat (banque d'heures)"
+
+msgid "Message"
+msgstr "Message"
+
+msgid "e-mail sent to the GLPI queue"
+msgstr "e-mail envoyé dans la file GLPI"
+
+msgid "e-mail not sent (GLPI notifications are off)"
+msgstr "e-mail non envoyé (notifications GLPI désactivées)"
+
+msgid "ticket %d opened"
+msgstr "ticket %d ouvert"
+
+msgid "the alert ticket could not be opened"
+msgstr "impossible d'ouvrir le ticket d'alerte"
+
+msgid "%1$s: limit reached, %2$s"
+msgstr "%1$s : limite atteinte, %2$s"
+
+msgid "Alert of this month"
+msgstr "Alerte de ce mois"
+
+msgid "e-mail"
+msgstr "e-mail"
+
+msgid "Sent by the GLPI notifications (they must be enabled). Text in"
+msgstr "Envoyé par les notifications GLPI (elles doivent être activées). Texte dans"
+
+msgid "Setup > Notifications"
+msgstr "Configuration > Notifications"
+
+msgid "Recurring: GLPI never counts it, because the end (day/month) is before the start. Set the end equal to the start."
+msgstr "Récurrent : GLPI ne compte jamais ce jour férié, car la fin (jour/mois) est avant le début. Mettez la fin égale au début."
+
+msgid "It covers %d days off in a row. For a one-day holiday, set the end equal to the start."
+msgstr "Couvre %d jours de repos d'affilée. Pour un jour férié d'un jour, mettez la fin égale au début."
+
+msgid "Holidays of this calendar that GLPI does not count as expected"
+msgstr "Jours fériés de ce calendrier que GLPI ne compte pas comme prévu"
+
+msgid "The \"Hour bank\" dashboard is removed by uninstalling the plugin. To remove a card, use the edit mode of the dashboard."
+msgstr "Le tableau de bord \"Banque d'heures\" est supprimé en désinstallant le plugin. Pour retirer une carte, utilisez le mode édition du tableau de bord."

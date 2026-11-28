@@ -2,7 +2,7 @@
 {% import '@hourbank/report.html.twig' as u %}
 {% set s = p.summary|default(null) %}
 
-<div class="hb-dash h-100">
+<div class="hb-dash h-100{{ custom ? ' hb-custom' : '' }}"{% if custom %} style="--hb-bg: {{ custom.bg }}; --hb-fg: {{ custom.fg }}"{% endif %}>
 {% if p.kind == 'message' or s is null %}
   <div class="card h-100"><div class="card-body d-flex align-items-center justify-content-center text-center text-muted small">
     <span><i class="ti ti-hourglass me-1"></i>{{ p.text|default('') }}</span>
@@ -71,9 +71,9 @@
           {% if ch.line is not null and not ch.steps %}<div class="hb-line" style="bottom: {{ ch.line }}%"><span>{{ __('Allowance', 'hourbank') }} {{ u.hm(ch.allowance) }}</span></div>{% endif %}
           {% for c in ch.cols %}
             {# no link: the card stays on the dashboard; the card title opens the detailed report #}
-            <div class="hb-col" title="{{ c.long }}: {{ u.hm(c.used_seconds) }} · {{ __('Allowance', 'hourbank') }} {{ u.hm(c.allowance_seconds) }}">
+            <div class="hb-col" title="{{ c.long }}: {{ __('Used hours', 'hourbank') }} {{ u.hm(c.used_seconds) }}{% if c.reserve %} · {{ __('Reserve', 'hourbank') }} {{ u.hm(c.reserve.seconds) }} · {{ __('Committed', 'hourbank') }} {{ u.hm(c.committed_seconds) }}{% endif %} · {{ __('Allowance', 'hourbank') }} {{ u.hm(c.allowance_seconds) }}">
               {% if ch.steps and c.line is not null %}<span class="hb-cap" style="bottom: {{ c.line }}%"></span>{% endif %}
-              {% if c.selected and c.used_seconds > 0 %}<span class="hb-val">{{ u.hm(c.used_seconds) }}</span>{% endif %}
+              {# value of the bar = committed (used + reserve): the whole height of the column #}{% if c.selected and c.committed_seconds > 0 %}<span class="hb-val" title="{{ __('Committed', 'hourbank') }}">{{ u.hm(c.committed_seconds) }}</span>{% endif %}
               {% if c.rheight > 0 %}<span class="hb-bar bg-{{ c.color }} hb-soft hb-top" style="height: {{ c.rheight }}%"></span>{% endif %}
               <span class="hb-bar bg-{{ c.color }} {{ c.selected ? '' : 'hb-dim' }} {{ c.rheight > 0 ? 'hb-under' : '' }}" style="height: {{ c.used_seconds > 0 ? max(c.height, 1) : 0 }}%"></span>
             </div>

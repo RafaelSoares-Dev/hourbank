@@ -15,7 +15,7 @@ use GlpiPlugin\Hourbank\Dashboard;
 use GlpiPlugin\Hourbank\Menu;
 use GlpiPlugin\Hourbank\ProfileTab;
 
-define('PLUGIN_HOURBANK_VERSION', '0.22.0');
+define('PLUGIN_HOURBANK_VERSION', '0.24.5');
 define('PLUGIN_HOURBANK_MIN_GLPI', '11.0.0');
 // Highest GLPI version tested in the labs; raise only after testing a new one.
 define('PLUGIN_HOURBANK_MAX_GLPI', '12.0.99');
@@ -46,8 +46,14 @@ function plugin_init_hourbank(): void
         return;
     }
 
-    Plugin::registerClass(Config::class, ['addtabon' => ['Contract']]);
+    Plugin::registerClass(Config::class, ['addtabon' => ['Contract'], 'notificationtemplates_types' => true]);
     Plugin::registerClass(ProfileTab::class, ['addtabon' => ['Profile']]);
+
+    // A session opened before the install does not know the plugin right: load it once,
+    // so nobody has to log out and in again to see the menu and the cards.
+    if (isset($_SESSION['glpiactiveprofile']['id']) && !isset($_SESSION['glpiactiveprofile'][Config::$rightname])) {
+        Config::loadSessionRight();
+    }
 
     // Styles of the plugin page and of its dashboard cards
     $PLUGIN_HOOKS[Hooks::ADD_CSS]['hourbank'] = 'css/hourbank.css';
@@ -61,6 +67,8 @@ function plugin_init_hourbank(): void
     $PLUGIN_HOOKS[Hooks::ITEM_ADD]['hourbank'] = ['ProfileRight' => Dashboard::class . '::profileChanged'];
     $PLUGIN_HOOKS[Hooks::ITEM_UPDATE]['hourbank'] = ['ProfileRight' => Dashboard::class . '::profileChanged'];
     $PLUGIN_HOOKS[Hooks::ITEM_PURGE]['hourbank'] = ['Profile' => Dashboard::class . '::profileChanged'];
+    // The "Hour bank" dashboard is removed only by uninstalling the plugin
+    $PLUGIN_HOOKS[Hooks::PRE_ITEM_PURGE]['hourbank'] = [Glpi\Dashboard\Dashboard::class => Dashboard::class . '::preventDelete'];
 
     if (Session::haveRight(Config::$rightname, READ)) {
         $PLUGIN_HOOKS[Hooks::MENU_TOADD]['hourbank'] = ['management' => Menu::class];

@@ -9,7 +9,7 @@ msgstr ""
 msgid "%1$s: balance above the limit again, alert armed"
 msgstr ""
 
-msgid "%1$s: limit reached, ticket %2$d opened"
+msgid "%1$s: limit reached, %2$s"
 msgstr ""
 
 msgid "%d contracts in the active entities: select one entity to see its hour bank."
@@ -24,9 +24,6 @@ msgstr ""
 msgid "%d%% over"
 msgstr ""
 
-msgid "%s: the alert ticket could not be opened"
-msgstr ""
-
 msgid "Active"
 msgstr ""
 
@@ -39,7 +36,10 @@ msgstr ""
 msgid "Alert level %s reached"
 msgstr ""
 
-msgid "Alert of this month: ticket"
+msgid "Alert limit (free balance)"
+msgstr ""
+
+msgid "Alert of this month"
 msgstr ""
 
 msgid "Alert threshold (minutes)"
@@ -150,6 +150,9 @@ msgstr ""
 msgid "Hide months without use"
 msgstr ""
 
+msgid "Holidays of this calendar that GLPI does not count as expected"
+msgstr ""
+
 msgid "Hour bank"
 msgstr ""
 
@@ -166,6 +169,9 @@ msgid "Hour bank settings saved."
 msgstr ""
 
 msgid "Hour bank: 12 months"
+msgstr ""
+
+msgid "Hour bank: alert limit reached"
 msgstr ""
 
 msgid "Hour bank: bars"
@@ -210,6 +216,9 @@ msgstr ""
 msgid "Invalid value: %s (use hours:minutes, e.g. 190:00)"
 msgstr ""
 
+msgid "It covers %d days off in a row. For a one-day holiday, set the end equal to the start."
+msgstr ""
+
 msgid "Last 12 months"
 msgstr ""
 
@@ -220,6 +229,9 @@ msgid "Level %s"
 msgstr ""
 
 msgid "Limit alert"
+msgstr ""
+
+msgid "Message"
 msgstr ""
 
 msgid "Minutes"
@@ -291,6 +303,12 @@ msgstr ""
 msgid "Read balance"
 msgstr ""
 
+msgid "Recipients chosen on the contract (hour bank)"
+msgstr ""
+
+msgid "Recurring: GLPI never counts it, because the end (day/month) is before the start. Set the end equal to the start."
+msgstr ""
+
 msgid "Requester"
 msgstr ""
 
@@ -318,7 +336,13 @@ msgstr ""
 msgid "Send e-mail"
 msgstr ""
 
+msgid "Sent by the GLPI notifications (they must be enabled). Text in"
+msgstr ""
+
 msgid "Sent once a month, when the free balance (allowance minus used hours and reserve) reaches the limit. If the balance goes back above the limit, the next crossing alerts again."
+msgstr ""
+
+msgid "Setup > Notifications"
 msgstr ""
 
 msgid "Show all (%d)"
@@ -343,6 +367,9 @@ msgid "Task details"
 msgstr ""
 
 msgid "Tasks"
+msgstr ""
+
+msgid "The \"Hour bank\" dashboard is removed by uninstalling the plugin. To remove a card, use the edit mode of the dashboard."
 msgstr ""
 
 msgid "The hour bank balance reached %1$s used hours and the alert is set to warn when the free balance is %2$s."
@@ -408,6 +435,15 @@ msgstr ""
 msgid "balance back above the limit, alert armed again"
 msgstr ""
 
+msgid "e-mail"
+msgstr ""
+
+msgid "e-mail not sent (GLPI notifications are off)"
+msgstr ""
+
+msgid "e-mail sent to the GLPI queue"
+msgstr ""
+
 msgid "filtered"
 msgstr ""
 
@@ -415,6 +451,15 @@ msgid "lighter"
 msgstr ""
 
 msgid "of %s allowance"
+msgstr ""
+
+msgid "the alert ticket could not be opened"
+msgstr ""
+
+msgid "ticket"
+msgstr ""
+
+msgid "ticket %d opened"
 msgstr ""
 
 msgid "used + reserve"

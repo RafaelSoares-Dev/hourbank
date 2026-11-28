@@ -40,6 +40,10 @@ Monthly hour allowance per GLPI contract, consumed **automatically by the ticket
 - GLPI 11.0 or 12.0 (tested on 11.0.7, 11.0.13 and 12.0.2)
 - PHP 8.2 or later
 
+## Setup guide
+
+Step by step, from the install to the first correct balance (profiles, calendar and holidays, contract, alert, dashboard, quick check): [docs/GUIDE.md](docs/GUIDE.md). In Portuguese: [docs/GUIA.md](docs/GUIA.md).
+
 ## Installation
 
 1. Download the archive of the latest release.
